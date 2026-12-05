@@ -482,8 +482,8 @@ body:not(.ringv) #bFront{display:none}
 
 /* ===== v6: pages, banner, register, dialogs, footer ===== */
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#banner{position:relative;z-index:6;background:var(--page);display:flex;justify-content:center;padding:18px 24px 10px}
-#banner img{width:min(680px,92vw);height:auto;display:block}
+#banner{position:relative;z-index:6;background:var(--page);display:flex;justify-content:center;padding:12px 24px 6px}
+#banner img{width:min(400px,72vw);height:auto;display:block}
 :root[data-theme=dark] #banner img{content:url(assets/brand/logo-banner-light.png)}
 #hdr{position:sticky!important;top:0;inset:auto!important;height:auto!important;min-height:58px;z-index:7!important;display:flex;align-items:center;gap:16px;padding:8px 28px!important;background:var(--page);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 12%,transparent)}
 #nav{display:flex!important;position:static!important;flex-direction:row!important;gap:6px!important;margin:0 auto 0 0!important;padding:0!important;box-shadow:none!important;background:none!important;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
@@ -580,6 +580,7 @@ body.modal{overflow:hidden}
   .reg-cards,.ft-info,.dlg .bf{grid-template-columns:minmax(0,1fr)}
   .dlg .book{padding:24px 18px 20px}
 }
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 </style>
 </head>
 <body>
@@ -1515,7 +1516,7 @@ function frame(ms){
     const t=now-soak.start,e=E.soak(clamp(t/soak.d));
     sk={front:mix(soak.near-.5*.56-.03,soak.far+.34+.03+.01,e),wave:.03*(1-.7*e),fade:sstep(t/.14),t};
   }
-  if(PAGE!=='home'||scrollY<introH-Hh||scrollY>introH+Hh)return; // ring is out of view or on another page
+  if(PAGE!=='home'||scrollY<introH-Hh||scrollY>introH+Hh){if(drop){paintDropText();if(now>=drop.start+drop.d)endDrop()}return} // ring is out of view or on another page
   render(now,sk);
   ui(now,fdt,P);
 }
@@ -1650,6 +1651,13 @@ bTheme.addEventListener('click',()=>{
   const to=theme==='light'?'dark':'light';
   drop={from:theme,to,start:T(),d:dur(1.9),cx,cy,rmax:1.12*far+8,e:0,t:0};
   themeLabel(to);
+  if(PAGE!=='home'){
+    // no ring canvas on this page: switch at once, revealed as a circle from the button where the browser can
+    if(document.startViewTransition&&!reduced){
+      const vt=document.startViewTransition(()=>{if(drop)endDrop()});
+      vt.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0px at ${cx}px ${cy}px)`,`circle(${Math.ceil(far)}px at ${cx}px ${cy}px)`]},{duration:900,easing:'cubic-bezier(.65,.04,.4,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+    }else if(drop)endDrop();
+  }
 });
 function paintDropText(){
   const now=T();drop.t=now-drop.start;drop.e=E.close(clamp(drop.t/drop.d));
