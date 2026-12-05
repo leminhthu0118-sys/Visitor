@@ -479,6 +479,107 @@ body:not(.ringv) #bFront{display:none}
 .ft details.credits[open] summary::after{transform:rotate(45deg)}
 .ft details.credits p{margin-top:12px;color:#b8c8d6;font-size:13px;max-width:none}
 @media (max-width:640px){#tools{right:10px;bottom:64px}#tools button{width:40px;height:40px;padding:0;justify-content:center;font-size:0;gap:0}#tools button::before{width:16px;height:16px}}
+
+/* ===== v6: pages, banner, register, dialogs, footer ===== */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#banner{position:relative;z-index:6;background:var(--page);display:flex;justify-content:center;padding:18px 24px 10px}
+#banner img{width:min(680px,92vw);height:auto;display:block}
+:root[data-theme=dark] #banner img{content:url(assets/brand/logo-banner-light.png)}
+#hdr{position:sticky!important;top:0;inset:auto!important;height:auto!important;min-height:58px;z-index:7!important;display:flex;align-items:center;gap:16px;padding:8px 28px!important;background:var(--page);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 12%,transparent)}
+#nav{display:flex!important;position:static!important;flex-direction:row!important;gap:6px!important;margin:0 auto 0 0!important;padding:0!important;box-shadow:none!important;background:none!important;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+#nav::-webkit-scrollbar{display:none}
+#nav a{flex:none;padding:10px 16px!important;border-radius:12px;border:0!important;font:600 15px/1 Roboto,sans-serif;color:var(--ink);white-space:nowrap;transition:background-color .2s,color .2s}
+#nav a:hover{background:var(--sky)}
+#nav a.on{background:#3f7fd1;color:#fff}
+#nav a.reg{font-weight:800}
+#menuBtn{display:none!important}
+#intro{padding-top:48px!important;min-height:calc(100svh - 58px)}
+#intro h2{max-width:18ch;font-size:clamp(36px,4.2vw,62px)!important}
+#intro h2 span{color:#b8862c}
+:root[data-theme=dark] #intro h2 span{color:var(--gold)}
+#intro .sub{font:600 clamp(18px,1.6vw,22px)/1.4 "Roboto Slab",serif;margin:14px 0 0;color:var(--muted)}
+body:not([data-page=home]) #c,body:not([data-page=home]) #nums,body:not([data-page=home]) #cap,body:not([data-page=home]) #more,body:not([data-page=home]) #proj,body:not([data-page=home]) #thumbs,body:not([data-page=home]) #bFront{display:none!important}
+.pg[hidden]{display:none!important}
+#land .pg{position:relative;isolation:isolate;min-height:calc(100svh - 58px)}
+#land .pg::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg) center/cover fixed;filter:blur(5px) saturate(.85);opacity:.28}
+#land .pg .band{background-color:color-mix(in srgb,var(--page) 78%,transparent)}
+#land .pg .band.why{background-color:color-mix(in srgb,var(--navy) 92%,transparent)}
+#land .pg .band.routes,#land .pg .band.faq{background-color:color-mix(in srgb,var(--sky) 80%,transparent)}
+#land .pg .band.how{background-color:color-mix(in srgb,var(--gold-soft) 82%,transparent)}
+#land{background:var(--page)}
+.find-band .fgrid{grid-template-columns:minmax(0,1fr)!important}
+.find-band .plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+/* register */
+.reg-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:28px;max-width:1280px;margin:8px auto 0;align-items:start}
+.reviews{background:var(--white);border-radius:24px;padding:22px;box-shadow:0 12px 30px rgba(22,63,95,.08)}
+.reviews h3{font-size:22px}
+.reviews .sample{margin-bottom:14px;font-size:13px}
+.rv-card{border-radius:20px;overflow:hidden;background:var(--page);box-shadow:0 1px 0 rgba(22,63,95,.08)}
+.rv-card .ph{position:relative}
+.rv-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.rv-card .place{position:absolute;left:12px;bottom:12px;background:rgba(22,40,60,.82);color:#fff;border-radius:999px;padding:7px 12px;font:600 13px/1 Roboto,sans-serif;display:inline-flex;gap:6px;align-items:center}
+.rv-card .bd{padding:16px 18px 18px}
+.rv-card .who{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rv-card .who b{font:700 17px/1.3 "Roboto Slab",serif}
+.rv-card .stars{color:#e3a32b;letter-spacing:2px;font-size:15px;white-space:nowrap}
+.rv-card .from{font-size:13px;color:var(--muted);margin:2px 0 10px}
+.rv-card .q{font-size:16px;line-height:1.55;margin:0}
+.rv-card .tr{font-size:14px;line-height:1.5;color:var(--muted);margin:8px 0 0;font-style:italic}
+.rv-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+.rv-nav button{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--page);font-size:18px}
+#rvDots{display:flex;gap:6px}#rvDots i{width:8px;height:8px;border-radius:50%;background:var(--dot);display:block}#rvDots i.on{background:var(--gold);width:20px;border-radius:4px}
+.reg-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.reg-card{border-radius:24px;padding:28px;position:relative;display:flex;flex-direction:column}
+.reg-card .ico{width:46px;height:46px;margin-bottom:10px}
+.reg-card h3{font:800 clamp(24px,2.2vw,30px)/1.15 "Roboto Slab",serif;margin:0 0 10px}
+.reg-card>p{font-size:15.5px;line-height:1.6;margin:0 0 18px}
+.reg-card .kv{grid-template-columns:110px minmax(0,1fr);font-size:14.5px;row-gap:8px}
+.reg-card .cta.big{min-height:56px;font-size:17px;margin-top:auto;width:100%}
+.reg-card .fine{margin:0 0 18px}
+.reg-card .more{margin-top:14px;text-align:center;font-weight:600;color:inherit}
+.reg-card.tour{background:var(--navy);color:#fbf9f3}
+.reg-card.tour .kv dt{color:#b8c8d6}
+.reg-card.vol{background:var(--gold);color:#163f5f}
+.reg-card.vol .kv dt,.reg-card.vol .fine{color:#3c5367}
+.reg-card.vol .cta.navy{background:#163f5f;color:#fbf9f3}
+/* dialogs */
+.dlg{border:0;padding:0;border-radius:22px;width:min(560px,calc(100% - 24px));max-height:calc(100svh - 24px);background:var(--white);color:var(--ink);box-shadow:0 30px 80px rgba(10,30,50,.35)}
+.dlg::backdrop{background:rgba(12,32,50,.55);backdrop-filter:blur(3px)}
+.dlg .book{position:static!important;background:none!important;padding:30px 30px 26px;border-radius:0}
+.dlg h3{font:700 26px/1.2 "Roboto Slab",serif;margin:0 0 6px;padding-right:36px}
+.dlg .x{position:absolute;right:16px;top:14px;width:40px;height:40px;font-size:28px;line-height:1;color:var(--ink);background:none}
+.dlg .bf{grid-template-columns:1fr 1fr}
+.dlg input,.dlg select,.dlg textarea{border-radius:12px!important;border:1.5px solid #c9d3dc!important;background:var(--white)!important}
+.dlg input:focus,.dlg select:focus,.dlg textarea:focus{border-color:#163f5f!important;box-shadow:0 0 0 3px rgba(63,127,209,.2)}
+.dlg .cta{border-radius:12px;min-height:52px;background:#163f5f;color:#fff;grid-column:1/-1}
+.dlg .sum{background:var(--sky)}
+body.modal{overflow:hidden}
+/* footer like the reference */
+.ft{background:#16263a!important}
+.ft-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;max-width:1240px;margin:auto}
+.ft-brand img{width:min(320px,100%);height:auto;display:block;margin-bottom:16px}
+.ft-brand p{color:#c4d0db;font-size:16px;line-height:1.65;margin:0 0 14px;max-width:40ch}
+.ft-brand .slogan{color:#fff;font-weight:600}
+.ft-contact h2{font:700 24px/1.2 "Roboto Slab",serif;margin:0 0 22px;color:#fff}
+.ft-info{display:grid;grid-template-columns:1fr 1fr;gap:26px 36px;margin:0}
+.ft-info div{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:12px;align-items:start}
+.ft-info svg{width:22px;height:22px;color:#f08a2a;grid-row:span 2;margin-top:1px}
+.ft-info dt{font-weight:700;color:#fff;font-size:15px}
+.ft-info dd{margin:4px 0 0;color:#c4d0db;font-size:15px;line-height:1.5}
+.ft-info dd a{color:#f6a04d;text-decoration:none;font-weight:600}
+.ft .copy{max-width:1240px;margin:48px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);text-align:center;color:#9fb0c0;font-size:14px}
+.ft details.credits{max-width:1240px}
+@media (max-width:1000px){
+  .reg-grid,.ft-grid{grid-template-columns:minmax(0,1fr)}
+  .find-band .plist{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  #hdr{padding:8px 12px!important;gap:8px}
+  #nav a{padding:9px 12px!important;font-size:14px}
+  #banner{padding:12px 12px 6px}
+  .reg-cards,.ft-info,.dlg .bf{grid-template-columns:minmax(0,1fr)}
+  .dlg .book{padding:24px 18px 20px}
+}
 </style>
 </head>
 <body>
@@ -507,15 +608,14 @@ body:not(.ringv) #bFront{display:none}
   <button id="back" type="button"><span class="m"><span class="t" data-c="ink" data-vi="Quay lại vòng ảnh">Back to the ring</span></span></button>
 </section>
 <div id="thumbs" inert></div>
+<div id="banner"><a id="home" href="#/home" aria-label="Cultural Companion, home"><img src="assets/brand/logo-banner.png" alt="Cultural Companion. Local footprints, global connections." width="1100" height="374"><h1 class="sr" data-c="ink">Cultural Companion</h1></a></div>
 <header id="hdr">
-  <a id="home" class="brand" href="#ring" aria-label="Cultural Companion, back to the ring"><img src="assets/brand/emblem.png" alt="" width="40" height="35"><h1 data-c="ink">Cultural Companion</h1></a>
-  <nav id="nav" aria-label="Sections">
-    <a href="#ring" data-vi="Địa điểm">Places</a><a href="#about" data-vi="Giới thiệu">About</a><a href="#routes" data-vi="Tuyến đi">Routes</a><a href="#find" data-vi="Người đồng hành">Companions</a><a href="#how" data-vi="Cách hoạt động">How it works</a><a href="#prices" data-vi="Chi phí">Prices</a><a href="#join" data-vi="Tham gia">Join us</a><a href="#faq" data-vi="Hỏi đáp">FAQ</a><a href="#contact" data-vi="Liên hệ">Contact</a>
+  <nav id="nav" aria-label="Pages">
+    <a href="#/home" data-p="home" data-vi="Trang chủ">Home</a><a href="#/about" data-p="about" data-vi="Giới thiệu">About</a><a href="#/routes" data-p="routes" data-vi="Tuyến đi">Routes</a><a href="#/companions" data-p="companions" data-vi="Người đồng hành">Companions</a><a href="#/how" data-p="how" data-vi="Cách hoạt động">How it works</a><a href="#/prices" data-p="prices" data-vi="Chi phí">Prices</a><a href="#/register" data-p="register" class="reg" data-vi="Đăng ký">Register</a><a href="#/faq" data-p="faq" data-vi="Hỏi đáp">FAQ</a><a href="#contact" data-vi="Liên hệ">Contact</a>
   </nav>
   <div id="ctl">
     <button id="bLang" type="button" aria-label="Language / Ngôn ngữ"><b class="on">EN</b><i>/</i><b>VI</b></button>
     <button id="bLoad" type="button" class="book" data-vi="Đặt lịch">Book a walk</button>
-    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 </header>
 <div id="tools" aria-label="View">
@@ -538,13 +638,14 @@ body:not(.ringv) #bFront{display:none}
   </defs>
 </svg>
 
+<div class="pg" data-page="home" id="pg-home">
 <section id="intro" aria-labelledby="h-intro">
   <div class="in-copy">
     <p class="lab" data-vi="Dự án của sinh viên ULIS, Hà Nội">A student project from ULIS, Hanoi</p>
-    <h2 id="h-intro" data-vi="Mỗi bước chân, một góc Hà Nội">Every step, a corner of Hanoi</h2>
+    <h2 id="h-intro">Local footprints, <span>global connections.</span></h2>
+    <p class="sub" data-vi="Mỗi bước chân ULIS, kết nối thế giới với ngõ ngách Hà Nội.">Every ULIS step connects the world with Hanoi's alleys.</p>
     <p class="lead" data-vi="Kết nối với sinh viên ngoại ngữ bản địa cho những buổi dạo bộ thoải mái qua ngõ nhỏ, chợ dân sinh, ẩm thực đường phố và nhịp sống thường ngày của Hà Nội. Giao lưu văn hóa theo nhóm nhỏ (1 đến 4 khách, khoảng 2,5 đến 3 giờ), một dự án thử nghiệm do sinh viên thực hiện.">Connect with local language students for casual walks through Hanoi's hidden alleys, neighborhood markets, street food and everyday culture. Small-group cultural exchange (1 to 4 guests, about 2.5 to 3 hours), a student-led prototype.</p>
-    <div class="btns"><a class="cta gold" href="#find" data-vi="Tìm người đồng hành">Find a companion</a><a class="cta line" href="#ring" data-vi="Xem các địa điểm">See the places</a></div>
-    <p class="motto"><svg class="mico" aria-hidden="true"><use href="#s-steps"/></svg><span><strong>Local footprints, global connections.</strong><em data-vi="Mỗi bước chân ULIS, kết nối thế giới với ngõ ngách Hà Nội.">Every ULIS step connects the world with Hanoi's alleys.</em></span></p>
+    <div class="btns"><a class="cta gold" href="#/companions" data-vi="Tìm người đồng hành">Find a companion</a><a class="cta line" href="#ring" data-vi="Xem các địa điểm">See the places</a></div>
   </div>
   <div class="in-art" aria-hidden="true">
     <svg viewBox="0 0 560 560">
@@ -581,10 +682,11 @@ body:not(.ringv) #bFront{display:none}
   </div>
 </section>
 <div id="ring" aria-label="Ring of places" role="region"></div>
-<a id="more" href="#about" data-vi="Khám phá bên dưới">Explore below</a>
-<div id="hero" aria-hidden="true"></div>
+</div>
+<a id="more" href="#/about" data-vi="Xem giới thiệu">Next: About</a>
 <main id="land">
 
+<div class="pg" data-page="about" style="--bg:url(assets/vietnam-hanoi-streets-of-central-hanoi-2.jpg)" hidden>
 <section class="band about" id="about" aria-labelledby="h-about">
   <svg class="link l" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path d="M920 0 C 920 70, 80 30, 80 110"/></svg>
   <div class="center">
@@ -622,6 +724,8 @@ body:not(.ringv) #bFront{display:none}
   </div>
 </section>
 
+</div>
+<div class="pg" data-page="routes" style="--bg:url(assets/bridge-illuminated-at-night-hoan-kiem-lake.jpg)" hidden>
 <section class="band routes" id="routes" aria-labelledby="h-routes">
   <svg class="link r" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path d="M80 0 C 80 70, 920 30, 920 110"/></svg>
   <div class="center">
@@ -650,11 +754,13 @@ body:not(.ringv) #bFront{display:none}
   <p class="cp center later" data-vi="&lt;b&gt;Sắp mở:&lt;/b&gt; tuyến làng nghề và những khu vực khác của Hà Nội, sau khi có phản hồi từ khách và sinh viên về những chuyến đầu tiên."><b>Coming later:</b> craft villages and other parts of Hanoi, once guests and students have reviewed the first walks.</p>
 </section>
 
+</div>
+<div class="pg" data-page="companions" style="--bg:url(assets/vietnam-hanoi-life-on-the-streets-of.jpg)" hidden>
 <section class="band find-band" id="find" aria-labelledby="h-find">
   <div class="find">
     <span class="lab" data-vi="Tìm người đồng hành">Find your companion</span>
     <h2 id="h-find" style="max-width:none" data-vi="Chọn người đi cùng bạn">Choose who walks with you</h2>
-    <p class="cp" style="margin-top:16px" data-vi="Lọc theo ngôn ngữ, tuyến và ngày, xem hồ sơ từng bạn sinh viên, rồi chọn người đồng hành và gửi yêu cầu. Chỉ mất chưa đến hai phút.">Filter by language, route and day, look at each student's profile, then pick a companion and send your request. It should take under two minutes.</p>
+    <p class="cp" style="margin-top:16px" data-vi="Lọc theo ngôn ngữ, tuyến và ngày, xem hồ sơ từng bạn sinh viên, rồi bấm Chọn để mở biểu mẫu đặt lịch. Chỉ mất chưa đến hai phút.">Filter by language, route and day, look at each student's profile, then press Choose to open the booking form. It should take under two minutes.</p>
     <div class="filters">
       <div><span class="lab" style="margin:0" data-vi="Ngôn ngữ">Language</span><div class="chips" data-f="lang"><button class="chip" type="button" data-v="" aria-pressed="true" data-vi="Tất cả">Any</button><button class="chip" type="button" data-v="English" aria-pressed="false" data-vi="Tiếng Anh">English</button><button class="chip" type="button" data-v="Korean" aria-pressed="false" data-vi="Tiếng Hàn">Korean</button><button class="chip" type="button" data-v="Chinese" aria-pressed="false" data-vi="Tiếng Trung">Chinese</button><button class="chip" type="button" data-v="Japanese" aria-pressed="false" data-vi="Tiếng Nhật">Japanese</button></div></div>
       <div><span class="lab" style="margin:0" data-vi="Tuyến">Route</span><div class="chips" data-f="route"><button class="chip" type="button" data-v="" aria-pressed="true" data-vi="Tất cả">Any</button><button class="chip" type="button" data-v="cg" aria-pressed="false">Cầu Giấy</button><button class="chip" type="button" data-v="oq" aria-pressed="false" data-vi="Phố Cổ">Old Quarter</button></div></div>
@@ -665,27 +771,12 @@ body:not(.ringv) #bFront{display:none}
         <div class="plist" id="plist" aria-live="polite"></div>
         <p class="fine" style="margin-top:16px" data-vi="Đây là hồ sơ mẫu để minh họa cách trang hoạt động. Những người đồng hành đầu tiên sẽ được công bố khi website ra mắt (1 đến 7/12/2026), sau khi tuyển chọn và tập huấn.">These are sample profiles to show how the page works. The first real companions are announced when the site launches, 1 to 7 December 2026, after selection and training.</p>
       </div>
-      <form class="book" id="book" novalidate>
-        <h3 id="bTitle">Any companion</h3>
-        <p class="fine" id="bSub">We match you with a student who speaks your language.</p>
-        <div class="bf">
-          <label class="full"><span data-vi="Tuyến">Route</span><select id="fRoute"></select></label>
-          <label><span data-vi="Ngôn ngữ">Language</span><select id="fLang"></select></label>
-          <label><span data-vi="Số khách">Guests</span><select id="fN"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
-          <label><span data-vi="Ngày">Date</span><input type="date" id="fDate" required></label>
-          <label><span data-vi="Giờ bắt đầu">Start</span><select id="fTime"><option value="08:30" data-vi="Sáng, 08:30">Morning, 08:30</option><option value="14:00" data-vi="Chiều, 14:00">Afternoon, 14:00</option><option value="17:30" data-vi="Chiều tối, 17:30">Evening, 17:30</option></select></label>
-          <label><span data-vi="Tên của bạn">Your name</span><input id="fName" autocomplete="name" required></label>
-          <label><span>Email</span><input id="fMail" type="email" autocomplete="email" required></label>
-          <label class="full"><span data-vi="Bạn muốn dặn thêm điều gì">Anything we should know</span><textarea id="fNote" rows="2"></textarea></label>
-          <div class="sum"><dl class="kv"><dt data-vi="Chuyến đi">Walk</dt><dd id="sWalk"></dd><dt data-vi="Thời lượng">Length</dt><dd data-vi="2,5 đến 3 giờ">2.5 to 3 hours</dd><dt data-vi="Phí">Fee</dt><dd id="sFee"></dd><dt data-vi="Chi phí khác">Extras</dt><dd data-vi="Ăn uống và vé trả tại chỗ">Food, drinks and tickets paid on the spot</dd></dl></div>
-          <button class="cta" type="submit" data-vi="Gửi yêu cầu">Send my request</button>
-          <p class="fine full" id="bMsg">Nothing to pay now. The button opens a ready-written email to culturalcompanion@gmail.com; we reply within 24 hours to confirm the meeting point, time and fee.</p>
-        </div>
-      </form>
     </div>
   </div>
 </section>
 
+</div>
+<div class="pg" data-page="how" style="--bg:url(assets/hanoi-train-street-20250208.jpg)" hidden>
 <section class="band how" id="how" aria-labelledby="h-how">
   <svg class="link l" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path d="M920 0 C 920 70, 80 30, 80 110"/></svg>
   <div class="center">
@@ -709,6 +800,8 @@ body:not(.ringv) #bFront{display:none}
   </div>
 </section>
 
+</div>
+<div class="pg" data-page="prices" style="--bg:url(assets/a-night-market-in-hanoi-s-old.jpg)" hidden>
 <section class="band prices" id="prices" aria-labelledby="h-prices">
   <svg class="link r" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path d="M80 0 C 80 70, 920 30, 920 110"/></svg>
   <div class="price-grid">
@@ -732,29 +825,51 @@ body:not(.ringv) #bFront{display:none}
   </div>
 </section>
 
-<section class="band join" id="join" aria-labelledby="h-join">
-  <div class="join-grid">
-    <div>
-      <span class="lab" data-vi="Dành cho sinh viên ULIS">For ULIS students</span>
-      <h2 id="h-join" data-vi="Trở thành người đồng hành">Become a companion</h2>
-      <p class="lead2" data-vi="Dùng ngoại ngữ với người thật, giới thiệu Hà Nội bạn biết cho du khách, và có thêm thu nhập.">Use your language with real people, show visitors the Hanoi you know, and earn from it.</p>
-      <a class="cta navy" href="mailto:culturalcompanion@gmail.com?subject=Companion%20application&body=Name%3A%0AMajor%20and%20year%3A%0ALanguages%20and%20level%3A%0AFree%20times%3A%0AExperience%20talking%20with%20travellers%3A%0A" data-vi="Đăng ký qua email">Apply by email</a>
-    </div>
-    <div class="join-card">
-      <dl class="kv">
-        <dt data-vi="Ngôn ngữ">Languages</dt><dd data-vi="Tiếng Anh, Hàn, Trung hoặc Nhật">English, Korean, Chinese or Japanese</dd>
-        <dt data-vi="Thời gian">Time</dt><dd data-vi="2,5 đến 3 giờ mỗi chuyến, vào lúc bạn chọn, không ảnh hưởng giờ học">2.5 to 3 hours a walk, at times you choose around classes</dd>
-        <dt data-vi="Thù lao">Pay</dt><dd data-vi="80% phí của mỗi chuyến bạn hoàn thành">80% of the fee for each walk you complete</dd>
-        <dt data-vi="Tập huấn">Training</dt><dd data-vi="Trước chuyến đầu tiên, có giấy xác nhận của dự án">Before your first walk, with a certificate from the project</dd>
-        <dt data-vi="Đợt tuyển 1">First intake</dt><dd data-vi="15 đến 22/11/2026">15 to 22 November 2026</dd>
-        <dt data-vi="Đợt tuyển 2">Second intake</dt><dd data-vi="8 đến 14/12/2026, bổ sung ngôn ngữ và khung giờ còn thiếu">8 to 14 December 2026, for languages and times still missing</dd>
-      </dl>
-      <p class="fine" data-vi="Giấy xác nhận chỉ ghi nhận việc hoàn thành tập huấn nội bộ, không phải thẻ hướng dẫn viên và không thay thế điều kiện hành nghề theo Luật Du lịch.">The certificate records our own training. It is not a tour guide card and does not replace the conditions in Vietnam's Law on Tourism.</p>
+</div>
+<div class="pg" data-page="register" style="--bg:url(assets/bun-cha-hanoi.jpg)" hidden>
+<section class="band register" id="register" aria-labelledby="h-reg">
+  <div class="center"><span class="lab" data-vi="Đăng ký">Register</span><h2 id="h-reg" data-vi="Đặt một chuyến đi, hoặc đồng hành cùng chúng mình">Book a walk, or walk with us</h2></div>
+  <div class="reg-grid">
+    <aside class="reviews" aria-labelledby="h-rev">
+      <h3 id="h-rev" data-vi="Du khách nói gì">What guests say</h3>
+      <p class="fine sample" data-vi="Đánh giá mẫu, minh họa cách đánh giá của khách sẽ hiển thị. Đánh giá thật sẽ có sau những chuyến đi đầu tiên.">Sample reviews, written to show how guest reviews will appear. Real reviews come after the first walks.</p>
+      <article class="rv-card" id="rvCard" aria-live="polite"></article>
+      <div class="rv-nav"><button type="button" id="rvPrev" aria-label="Previous review">←</button><span id="rvDots"></span><button type="button" id="rvNext" aria-label="Next review">→</button></div>
+    </aside>
+    <div class="reg-cards">
+      <article class="reg-card tour">
+        <svg class="ico" aria-hidden="true"><use href="#s-pin"/></svg>
+        <h3 data-vi="Đăng ký tour">Book a walk</h3>
+        <p data-vi="Dành cho du khách. Chọn tuyến, ngày và ngôn ngữ, chúng mình ghép bạn với một sinh viên phù hợp.">For travellers. Pick a route, a date and a language, and we match you with the right student.</p>
+        <dl class="kv">
+          <dt data-vi="Tuyến">Routes</dt><dd data-vi="Ngõ ngách Cầu Giấy, Phố Cổ">Cầu Giấy alleys, Old Quarter</dd>
+          <dt data-vi="Thời lượng">Length</dt><dd data-vi="2,5 đến 3 giờ">2.5 to 3 hours</dd>
+          <dt data-vi="Số khách">Guests</dt><dd data-vi="1 đến 4 người">1 to 4</dd>
+          <dt data-vi="Phí">Fee</dt><dd data-vi="300.000 đến 450.000 đồng mỗi nhóm">300,000 to 450,000 VND per group</dd>
+        </dl>
+        <button class="cta gold big" type="button" data-open="dlgBook" data-vi="Đăng ký tour">Book a walk</button>
+        <a class="more" href="#/companions" data-vi="Xem hồ sơ người đồng hành">See the companions' profiles</a>
+      </article>
+      <article class="reg-card vol">
+        <svg class="ico" aria-hidden="true"><use href="#s-compass"/></svg>
+        <h3 data-vi="Đăng ký tình nguyện viên">Volunteer sign-up</h3>
+        <p data-vi="Dành cho sinh viên ULIS. Dùng ngoại ngữ với người thật, giới thiệu Hà Nội bạn biết cho du khách, và có thêm thu nhập.">For ULIS students. Use your language with real people, show visitors the Hanoi you know, and earn from it.</p>
+        <dl class="kv">
+          <dt data-vi="Ngôn ngữ">Languages</dt><dd data-vi="Tiếng Anh, Hàn, Trung hoặc Nhật">English, Korean, Chinese or Japanese</dd>
+          <dt data-vi="Thời gian">Time</dt><dd data-vi="2,5 đến 3 giờ mỗi chuyến, vào lúc bạn chọn, không ảnh hưởng giờ học">2.5 to 3 hours a walk, at times you choose around classes</dd>
+          <dt data-vi="Thù lao">Pay</dt><dd data-vi="80% phí của mỗi chuyến bạn hoàn thành">80% of the fee for each walk you complete</dd>
+          <dt data-vi="Tập huấn">Training</dt><dd data-vi="Trước chuyến đầu tiên, có giấy xác nhận của dự án">Before your first walk, with a certificate from the project</dd>
+          <dt data-vi="Đợt tuyển 1">First intake</dt><dd data-vi="15 đến 22/11/2026">15 to 22 November 2026</dd>
+          <dt data-vi="Đợt tuyển 2">Second intake</dt><dd data-vi="8 đến 14/12/2026, bổ sung ngôn ngữ và khung giờ còn thiếu">8 to 14 December 2026, for languages and times still missing</dd>
+        </dl>
+        <p class="fine" data-vi="Giấy xác nhận chỉ ghi nhận việc hoàn thành tập huấn nội bộ, không phải thẻ hướng dẫn viên và không thay thế điều kiện hành nghề theo Luật Du lịch.">The certificate records our own training. It is not a tour guide card and does not replace the conditions in Vietnam's Law on Tourism.</p>
+        <button class="cta navy big" type="button" data-open="dlgVol" data-vi="Đăng ký tình nguyện viên">Sign up as a volunteer</button>
+      </article>
     </div>
   </div>
-  <svg class="st float f1 deco d3" aria-hidden="true"><use href="#s-compass"/></svg>
 </section>
-
+</div>
+<div class="pg" data-page="faq" style="--bg:url(assets/hanoi-temple-of-literature.jpg)" hidden>
 <section class="band faq" id="faq" aria-labelledby="h-faq">
   <svg class="link l" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path d="M920 0 C 920 70, 80 30, 80 110"/></svg>
   <div class="faq-in">
@@ -768,24 +883,67 @@ body:not(.ringv) #bFront{display:none}
   </div>
 </section>
 
+</div>
 <footer class="ft" id="contact" aria-labelledby="h-foot">
-  <div class="ft-top">
-    <div class="ft-logos"><img src="assets/brand/logo-full-light.png" alt="Cultural Companion logo" width="291" height="248" loading="lazy"></div>
-    <div>
-      <span class="lab" data-vi="Liên hệ">Contact</span>
-      <h2 id="h-foot" data-vi="Cùng dạo phố với chúng mình">Come walk with us</h2>
-      <dl class="kv">
-        <dt>Email</dt><dd><a href="mailto:culturalcompanion@gmail.com">culturalcompanion@gmail.com</a></dd>
-        <dt data-vi="Địa điểm">Where</dt><dd data-vi="Cầu Giấy, Hà Nội">Cầu Giấy, Hanoi</dd>
-        <dt data-vi="Nhóm">Team</dt><dd data-vi="Nhóm 114, ULIS">Group 114, ULIS</dd>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <img src="assets/brand/logo-banner-light.png" alt="Cultural Companion" width="1100" height="374" loading="lazy">
+      <p data-vi="Kết nối du khách với sinh viên ngoại ngữ Hà Nội qua những buổi dạo ngõ nhỏ, chợ dân sinh và ẩm thực đường phố.">Connecting travellers with Hanoi's language students through walks in hidden alleys, local markets and street food.</p>
+      <p class="slogan"><b data-vi="Khẩu hiệu:">Slogan:</b> Local footprints, global connections.</p>
+    </div>
+    <div class="ft-contact">
+      <h2 id="h-foot" data-vi="Thông tin liên hệ">Contact information</h2>
+      <dl class="ft-info">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><dt data-vi="Đơn vị quản lý:">Managing unit:</dt><dd data-vi="ULIS COMPANION, Nhóm 114">ULIS COMPANION, Group 114</dd></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-7.5-7-12a7 7 0 0 1 14 0c0 4.5-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><dt data-vi="Địa chỉ:">Address:</dt><dd data-vi="Số 2, Phạm Văn Đồng, Cầu Giấy, Hà Nội">No. 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội</dd></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/></svg><dt data-vi="Email hỗ trợ/hợp tác:">Support and partnership email:</dt><dd><a href="mailto:minhthuulis@gmail.com">minhthuulis@gmail.com</a></dd></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><dt data-vi="Hotline (Đại diện: Lê Minh Thư):">Hotline (Representative: Lê Minh Thư):</dt><dd><a href="tel:0123456789">0123456789</a></dd></div>
       </dl>
-      <a class="cta gold" href="#find" data-vi="Đặt lịch">Book a walk</a>
     </div>
   </div>
+  <p class="copy" data-vi="© 2026 Cultural Companion. Dự án môn học Công nghệ thông tin và truyền thông.">© 2026 Cultural Companion. A course project in Information and Communication Technology.</p>
   <details class="credits"><summary data-vi="Nguồn ảnh">Photo credits</summary><p class="fine">Photos via Wikimedia Commons unless noted: “Bridge Illuminated at Night, Hoan Kiem Lake” by Adam Jones (CC BY-SA 2.0); “Streets of central Hanoi 2” and “Life on the streets of Hanoi 2” by Vyacheslav Argenberg (CC BY 4.0); “Egg coffee in Hanoi” by Fabrizio Berloco (CC BY-SA 4.0); “Lime vendor bike” via rawpixel (CC0); “Bun-cha-hanoi” by Valentin Orange (CC BY-SA 4.0); “Banh cuon nhan thit” by Mai Truong (CC BY-SA 3.0); “Hanoi Temple of Literature” by Chuoibk (CC BY-SA 3.0); “Hanoi coffee shop” by Tri Nguyen via Flickr (CC BY 2.0); “Highnoon of Mme Thủy Iced Tea” by TungBeng.G586 (CC BY-SA 4.0); “Street Food vendors Soft crab Hanoi” by Célestine M.C. Leroy (CC BY-SA 2.0); “Hanoi Train Street (20250208)” by AnAwesomGuy (CC BY-SA 4.0); “A night market in Hanoi's Old Quarter” by thalling55 (CC BY 2.0); “Bat Trang pottery and ceramics village” by Vuong Tri Binh (CC BY-SA 4.0). The photos show Hanoi, not the project's own walks.</p></details>
-  <p class="big" id="bigName" aria-hidden="true">Cultural Companion</p>
 </footer>
 </main>
+<dialog id="dlgBook" class="dlg" aria-labelledby="bTitle">
+      <form class="book" id="book" novalidate>
+        <button class="x" type="button" data-close aria-label="Close">×</button>
+        <h3 id="bTitle">Any companion</h3>
+        <p class="fine" id="bSub">We match you with a student who speaks your language.</p>
+        <div class="bf">
+          <label><span data-vi="Họ và tên *">Full name *</span><input id="fName" autocomplete="name" required data-ph="Your name|Nhập họ và tên"></label>
+          <label><span data-vi="Số điện thoại *">Phone *</span><input id="fPhone" type="tel" autocomplete="tel" required data-ph="Phone or WhatsApp|Nhập số điện thoại"></label>
+          <label class="full"><span data-vi="Email *">Email *</span><input id="fMail" type="email" autocomplete="email" required data-ph="you@example.com|Nhập email"></label>
+          <label class="full"><span data-vi="Người đồng hành">Companion</span><select id="fComp"></select></label>
+          <label class="full"><span data-vi="Tuyến">Route</span><select id="fRoute"></select></label>
+          <label><span data-vi="Ngôn ngữ">Language</span><select id="fLang"></select></label>
+          <label><span data-vi="Số khách">Guests</span><select id="fN"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+          <label><span data-vi="Ngày *">Date *</span><input type="date" id="fDate" required></label>
+          <label><span data-vi="Giờ bắt đầu">Start</span><select id="fTime"><option value="08:30" data-vi="Sáng, 08:30">Morning, 08:30</option><option value="14:00" data-vi="Chiều, 14:00">Afternoon, 14:00</option><option value="17:30" data-vi="Chiều tối, 17:30">Evening, 17:30</option></select></label>
+          <label class="full"><span data-vi="Bạn muốn dặn thêm điều gì">Anything we should know</span><textarea id="fNote" rows="2"></textarea></label>
+          <div class="sum"><dl class="kv"><dt data-vi="Chuyến đi">Walk</dt><dd id="sWalk"></dd><dt data-vi="Thời lượng">Length</dt><dd data-vi="2,5 đến 3 giờ">2.5 to 3 hours</dd><dt data-vi="Phí">Fee</dt><dd id="sFee"></dd><dt data-vi="Chi phí khác">Extras</dt><dd data-vi="Ăn uống và vé trả tại chỗ">Food, drinks and tickets paid on the spot</dd></dl></div>
+          <button class="cta" type="submit" data-vi="Gửi thông tin">Send information</button>
+          <p class="fine full" id="bMsg" data-vi="Chưa cần thanh toán. Nút này mở email soạn sẵn gửi tới minhthuulis@gmail.com; chúng mình sẽ trả lời trong 24 giờ để xác nhận điểm hẹn, giờ và mức phí.">Nothing to pay now. The button opens a ready-written email to minhthuulis@gmail.com; we reply within 24 hours to confirm the meeting point, time and fee.</p>
+        </div>
+      </form>
+</dialog>
+<dialog id="dlgVol" class="dlg" aria-labelledby="vTitle">
+  <form class="book" id="vol" novalidate>
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <h3 id="vTitle" data-vi="Đăng ký tài khoản tình nguyện viên">Volunteer sign-up</h3>
+    <p class="fine" data-vi="Điền thông tin của bạn để chúng mình có thể liên hệ và hỗ trợ tốt nhất.">Fill in your details so we can contact you and help you get started.</p>
+    <div class="bf">
+      <label class="full"><span data-vi="Họ và tên *">Full name *</span><input id="vName" autocomplete="name" required data-ph="Your name|Nhập họ và tên"></label>
+      <label><span data-vi="Số điện thoại *">Phone *</span><input id="vPhone" type="tel" autocomplete="tel" required data-ph="Your phone number|Nhập số điện thoại"></label>
+      <label><span>Email</span><input id="vMail" type="email" autocomplete="email" data-ph="you@example.com|Nhập email"></label>
+      <label class="full"><span data-vi="Chuyên ngành và năm học">Major and year</span><input id="vMajor" data-ph="e.g. Korean Language, 2nd year|VD: Ngôn ngữ Hàn, năm 2"></label>
+      <label><span data-vi="Ngoại ngữ và trình độ">Languages and level</span><input id="vLang" data-ph="e.g. English IELTS 7.0|VD: Tiếng Anh IELTS 7.0"></label>
+      <label><span data-vi="Thời gian rảnh">Free times</span><input id="vFree" data-ph="e.g. Saturday mornings|VD: Sáng thứ Bảy"></label>
+      <button class="cta" type="submit" data-vi="Gửi thông tin">Send information</button>
+      <p class="fine full" id="vMsg" data-vi="Nút này mở email soạn sẵn gửi tới minhthuulis@gmail.com.">This opens a ready-written email to minhthuulis@gmail.com.</p>
+    </div>
+  </form>
+</dialog>
 <p id="fb">These prints need WebGL2. Please open the page in a current browser.</p>
 <script>
 (function main(){
@@ -841,7 +999,7 @@ const dname=x=>t(DAYS[x],DAYVI[x]);
 const rname=x=>t(ROUTES[x],ROUTEVI[x]);
 const ptitle=i=>LANG==='vi'?TVI[i].title:prints[i].title;
 const major=m=>LANG!=='vi'?m:m.replace('English Teacher Education','Sư phạm Tiếng Anh').replace('English Language','Ngôn ngữ Anh').replace('Korean Language and Culture','Ngôn ngữ và Văn hóa Hàn Quốc').replace('Chinese Language and Culture','Ngôn ngữ và Văn hóa Trung Quốc').replace('Japanese Language and Culture','Ngôn ngữ và Văn hóa Nhật Bản').replace(/, (\d)\w\w year/,', năm $1');
-const A='assets/',MAIL='culturalcompanion@gmail.com';
+const A='assets/',MAIL='minhthuulis@gmail.com';
 const OQ='Old Quarter food and culture',CG='Cầu Giấy alleys: student life',FEE='300,000 to 450,000 VND per group';
 // title, photo, w, h, gap (in the 1440x900 frame), keepX, keepY, placeholder, paper border, facts, note lines, photo credit
 const TABLE=[
@@ -1059,7 +1217,7 @@ let state='closed',openIdx=-1,tOpen=0,pTw=null,veilFloor=0,veilGoal=0,v1=0,veil=
 let soak=null,wanted=0,hoverTimer=0;
 let theme='light',drop=null;
 let ptr=null;
-let flat=0,curK=1/R,curX=0,curPos=2,heroLen=0,introH=0;
+let flat=0,curK=1/R,curX=0,curPos=2,heroLen=0,introH=0,PAGE='home';
 
 function buildPrints(){
   photos=TABLE.map(r=>{const c=hex(r[7]);return{tex:makeTex(new Uint8Array([c[0]*255,c[1]*255,c[2]*255,255])),aspect:2/3,kx:r[5],ky:r[6],url:A+r[1],credit:r[11]}});
@@ -1112,7 +1270,7 @@ function layout(){
   cam.l.x=cam.l.g=liftGoal(tilt);cam.l.v=0;
   cam.d.x=cam.d.g=distGoal(tilt);cam.d.v=0;
   Xp=Xpp=null;
-  heroLen=0;introH=document.getElementById('intro').offsetHeight; // the ring sits right below the intro
+  heroLen=0;if(PAGE==='home')introH=document.getElementById('ring').offsetTop; // the ring sits right below the intro
   fitBig();
 }
 function readUiRects(){uiRects=[$('#hdr'),capEl,$('#more')].map(e=>e.getBoundingClientRect())}
@@ -1357,7 +1515,7 @@ function frame(ms){
     const t=now-soak.start,e=E.soak(clamp(t/soak.d));
     sk={front:mix(soak.near-.5*.56-.03,soak.far+.34+.03+.01,e),wave:.03*(1-.7*e),fade:sstep(t/.14),t};
   }
-  if(scrollY<introH-Hh||scrollY>introH+Hh)return; // ring is out of view
+  if(PAGE!=='home'||scrollY<introH-Hh||scrollY>introH+Hh)return; // ring is out of view or on another page
   render(now,sk);
   ui(now,fdt,P);
 }
@@ -1573,7 +1731,7 @@ cv.addEventListener('pointercancel',e=>endPtr(e,true));
 // (or back at the first) it lets go and the page scrolls vertically as normal.
 let ringAcc=0,wheelDir=0; // how far the wheel has turned the ring, in prints, from 0 to n-1
 addEventListener('wheel',e=>{
-  if(e.ctrlKey||document.body.classList.contains('menu'))return;
+  if(e.ctrlKey||PAGE!=='home'||document.body.classList.contains('modal'))return;
   if(state==='open'){closeProject();return}
   let d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
   d*=e.deltaMode===1?33:e.deltaMode===2?Hh:1;
@@ -1594,7 +1752,7 @@ addEventListener('wheel',e=>{
 },{passive:false});
 addEventListener('keydown',e=>{
   if(e.key==='Escape'){closeProject();return}
-  if(Math.abs(scrollY-introH)>Hh*.3||(e.target.closest&&e.target.closest('#land,#intro,#hdr')))return; // keys read the page away from the ring
+  if(PAGE!=='home'||document.body.classList.contains('modal')||Math.abs(scrollY-introH)>Hh*.3||(e.target.closest&&e.target.closest('#land,#intro,#hdr,dialog')))return; // keys read the page away from the ring
   const onBtn=e.target.closest&&e.target.closest('button,input,a,select,textarea');
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
     e.preventDefault();
@@ -1613,13 +1771,9 @@ addEventListener('keydown',e=>{
   }
 });
 backEl.addEventListener('click',closeProject);
-document.getElementById('home').addEventListener('click',e=>{
-  e.preventDefault();closeProject();
-  document.body.classList.remove('menu');
-  scrollTo({top:introH,behavior:reduced?'auto':'smooth'});cv.focus({preventScroll:true});
-});
+document.getElementById('home').addEventListener('click',e=>{e.preventDefault();closeProject();if(location.hash!=='#/home')location.hash='#/home';else go('home')});
 bFront.addEventListener('click',()=>{if(state==='closed')tilt=0});
-bLoad.addEventListener('click',()=>{closeProject();document.getElementById('find').scrollIntoView({behavior:reduced?'auto':'smooth'})});
+bLoad.addEventListener('click',()=>{closeProject();openDlg('dlgBook')});
 let rzT=0;
 addEventListener('resize',()=>{cancelAnimationFrame(rzT);rzT=requestAnimationFrame(layout)});
 
@@ -1650,7 +1804,7 @@ const PEOPLE=[
  {n:'Linh Chi',m:'Chinese Language and Culture, 4th year',l:[['Chinese','HSK 6']],d:['sat','sun'],r:['oq']},
  {n:'Khánh Vy',m:'Japanese Language and Culture, 2nd year',l:[['Japanese','JLPT N3'],['English','B2']],d:['wk','sun'],r:['cg']}];
 const flt={lang:'',route:'',day:''};let chosen=null;
-const plist=$('#plist'),fR=$('#fRoute'),fL=$('#fLang'),fN=$('#fN'),fD=$('#fDate');
+const fComp=$('#fComp'),plist=$('#plist'),fR=$('#fRoute'),fL=$('#fLang'),fN=$('#fN'),fD=$('#fDate');
 const initials=s=>s.split(' ').map(w=>w[0]).join('').slice(0,2);
 function renderPeople(){
   const list=PEOPLE.filter(p=>(!flt.lang||p.l.some(x=>x[0]===flt.lang))&&(!flt.route||p.r.includes(flt.route))&&(!flt.day||p.d.includes(flt.day)));
@@ -1668,6 +1822,7 @@ function fillForm(){
   fL.innerHTML=langs.map(l=>`<option value="${l}">${lname(l)}</option>`).join('');
   if(routes.includes(keepR||flt.route))fR.value=keepR||flt.route;
   if(langs.includes(keepL))fL.value=keepL;
+  fComp.innerHTML=`<option value="">${t('Any companion who speaks my language','Bất kỳ ai nói ngôn ngữ của tôi')}</option>`+PEOPLE.map((q,k)=>`<option value="${k}">${q.n}</option>`).join('');fComp.value=chosen==null?'':String(chosen);
   $('#bTitle').textContent=p?t('Walk with ','Đi cùng ')+p.n:t('Any companion','Bất kỳ ai');
   $('#bSub').textContent=p?`${t('Usually free','Thường rảnh')}: ${p.d.map(dname).join(', ')}.`:t('We match you with a student who speaks your language.','Chúng mình sẽ ghép bạn với sinh viên nói ngôn ngữ của bạn.');
   summary();
@@ -1685,16 +1840,17 @@ document.querySelectorAll('.chips[data-f]').forEach(g=>g.addEventListener('click
 plist.addEventListener('click',e=>{
   const b=e.target.closest('.pick');if(!b)return;
   const i=+b.dataset.i;chosen=chosen===i?null:i;renderPeople();fillForm();
-  if(chosen!=null&&innerWidth<=860)$('#book').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+  if(chosen!=null)openDlg('dlgBook');
 });
 [fR,fL,fN].forEach(x=>x.addEventListener('change',summary));
+fComp.addEventListener('change',()=>{chosen=fComp.value===''?null:+fComp.value;renderPeople();fillForm()});
 fD.min=new Date(Date.now()+864e5).toISOString().slice(0,10);
 $('#book').addEventListener('submit',e=>{
   e.preventDefault();
-  const name=$('#fName').value.trim(),mail=$('#fMail').value.trim(),msg=$('#bMsg');
-  if(!fD.value||!name||!/^\S+@\S+\.\S+$/.test(mail)){msg.textContent=t('Please add a date, your name and an email we can reply to.','Vui lòng điền ngày, tên và email để chúng mình phản hồi.');return}
+  const name=$('#fName').value.trim(),mail=$('#fMail').value.trim(),phone=$('#fPhone').value.trim(),msg=$('#bMsg');
+  if(!fD.value||!name||!phone||!/^\S+@\S+\.\S+$/.test(mail)){msg.textContent=t('Please add your name, phone, email and a date.','Vui lòng điền họ tên, số điện thoại, email và ngày đi.');return}
   const p=chosen==null?null:PEOPLE[chosen];
-  const body=[`Companion: ${p?p.n:'Any companion'}`,`Route: ${ROUTES[fR.value]}`,`Language: ${fL.value}`,`Guests: ${fN.value}`,`Date: ${fD.value}`,`Start: ${$('#fTime').value}`,`Name: ${name}`,`Reply to: ${mail}`,`Notes: ${$('#fNote').value||'-'}`].join('\n');
+  const body=[`Companion: ${p?p.n:'Any companion'}`,`Route: ${ROUTES[fR.value]}`,`Language: ${fL.value}`,`Guests: ${fN.value}`,`Date: ${fD.value}`,`Start: ${$('#fTime').value}`,`Name: ${name}`,`Phone: ${phone}`,`Reply to: ${mail}`,`Notes: ${$('#fNote').value||'-'}`].join('\n');
   // shortcut: no form backend yet, so the request goes out as an email; swap for a Google Form or API before launch
   location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Walk request: '+ROUTES[fR.value]+', '+fD.value)}&body=${encodeURIComponent(body)}`;
   msg.textContent=t('Your email app should open with the request written. Send it and we reply within 24 hours.','Ứng dụng email sẽ mở với yêu cầu đã soạn sẵn. Bạn chỉ cần bấm gửi, chúng mình sẽ trả lời trong 24 giờ.');
@@ -1732,16 +1888,11 @@ $('#sgRow').addEventListener('click',e=>{
   document.querySelectorAll('.chips[data-f]').forEach(g=>g.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===flt[g.dataset.f])));
   renderPeople();fillForm();if(r)fR.value=r;summary();
   closeProject();
-  setTimeout(()=>$('#find').scrollIntoView({behavior:reduced?'auto':'smooth'}),reduced?0:350);
+  openDlg('dlgBook');
 });
 
 
 /* ---------- v4: menu, active nav, route map, roadmap ---------- */
-const menuBtn=$('#menuBtn');
-menuBtn.addEventListener('click',()=>{const on=document.body.classList.toggle('menu');menuBtn.setAttribute('aria-expanded',on);menuBtn.textContent=on?t('Close','Đóng'):'Menu'});
-document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='Menu';if(a.getAttribute('href')==='#ring')closeProject()}));
-const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-45% 0px -50% 0px'});
-['ring','about','why','routes','find','how','prices','join','faq','contact'].forEach(id=>{const el=document.getElementById(id);if(el)navIO.observe(el)});
 
 const MAPS={
  cg:{name:'Cầu Giấy alleys: student life and local corners',
@@ -1804,6 +1955,73 @@ addEventListener('scroll',drawRoad,{passive:true});drawRoad();
 addEventListener('resize',fitBig);
 
 
+
+/* ---------- pages, dialogs, reviews ---------- */
+const PAGES=['home','about','routes','companions','how','prices','register','faq'];
+function go(pg,opt){
+  if(!PAGES.includes(pg))pg='home';
+  const changed=pg!==PAGE;PAGE=pg;document.body.dataset.page=pg;
+  document.querySelectorAll('.pg').forEach(el=>el.hidden=el.dataset.page!==pg);
+  document.querySelectorAll('#nav a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===pg));
+  closeProject();layout();
+  if(pg==='routes')drawMap(curRoute);
+  const navTop=$('#hdr').offsetTop;
+  if(opt&&opt.ring)scrollTo({top:introH,behavior:'auto'});
+  else if(changed||!(opt&&opt.keep))scrollTo({top:pg==='home'?0:navTop,behavior:'auto'});
+  onScroll();ringVis&&ringVis();
+}
+function route(first){
+  const h=location.hash;
+  if(h.startsWith('#/'))go(h.slice(2));
+  else if(h==='#ring')go('home',{ring:true});
+  else if(h==='#contact'){if(first)go('home');document.getElementById('contact').scrollIntoView({behavior:'auto'})}
+  else if(first)go('home');
+}
+addEventListener('hashchange',()=>route(false));
+document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById('contact').scrollIntoView({behavior:reduced?'auto':'smooth'})}));
+document.querySelector('#intro .cta.line').addEventListener('click',e=>{e.preventDefault();scrollTo({top:introH,behavior:reduced?'auto':'smooth'})});
+
+function openDlg(id){const d=document.getElementById(id);if(!d||d.open)return;closeProject();d.showModal();document.body.classList.add('modal');const f=d.querySelector('input');f&&f.focus()}
+document.querySelectorAll('.dlg').forEach(d=>{
+  d.addEventListener('close',()=>document.body.classList.remove('modal'));
+  d.addEventListener('click',e=>{if(e.target===d)d.close()}); // click on the backdrop closes
+  d.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>d.close()));
+});
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openDlg(b.dataset.open)));
+function placeholders(){document.querySelectorAll('[data-ph]').forEach(i=>{const [en,vi]=i.dataset.ph.split('|');i.placeholder=t(en,vi)})}
+$('#vol').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>$('#'+id).value.trim(),msg=$('#vMsg');
+  if(!v('vName')||!v('vPhone')){msg.textContent=t('Please add your full name and phone number.','Vui lòng điền họ tên và số điện thoại.');return}
+  const body=[`Name: ${v('vName')}`,`Phone: ${v('vPhone')}`,`Email: ${v('vMail')||'-'}`,`Major and year: ${v('vMajor')||'-'}`,`Languages and level: ${v('vLang')||'-'}`,`Free times: ${v('vFree')||'-'}`].join('\n');
+  // shortcut: no form backend yet, so the sign-up goes out as an email; swap for a Google Form or API before launch
+  location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Volunteer sign-up: '+v('vName'))}&body=${encodeURIComponent(body)}`;
+  msg.textContent=t('Your email app should open with your details. Send it and we will contact you.','Ứng dụng email sẽ mở với thông tin của bạn. Bạn chỉ cần bấm gửi, chúng mình sẽ liên hệ lại.');
+});
+
+// shortcut: sample reviews for the prototype, clearly labelled on the page; replace with real guest reviews after the first walks
+const REVIEWS=[
+ {n:'Emma Clarke',c:['United Kingdom','Anh'],img:'assets/egg-coffee-in-hanoi.jpg',place:['Alley coffee, Old Quarter','Cà phê trong ngõ, Phố Cổ'],lang:'en',q:'The egg coffee was lovely, but chatting with my student companion about life in Hanoi made the whole morning.',tr:{vi:'Cà phê trứng rất ngon, nhưng điều làm cả buổi sáng đáng nhớ là được trò chuyện với bạn sinh viên về cuộc sống ở Hà Nội.'}},
+ {n:'佐藤 ゆき (Yuki Sato)',c:['Japan','Nhật Bản'],img:'assets/bun-cha-hanoi.jpg',place:['Bún chả, Old Quarter','Bún chả, Phố Cổ'],lang:'ja',q:'学生さんがとても親切で、地元の人しか知らないお店に連れて行ってくれました。',tr:{en:'The student was very kind and took us to places only locals know.',vi:'Bạn sinh viên rất thân thiện và đưa chúng tôi đến những quán chỉ người địa phương mới biết.'}},
+ {n:'김민지 (Minji Kim)',c:['South Korea','Hàn Quốc'],img:'assets/lime-vendor-bike.webp',place:['Neighbourhood market','Chợ dân sinh'],lang:'ko',q:'시장 구경이 정말 재미있었어요. 베트남어도 몇 마디 배웠어요!',tr:{en:'Walking around the market was really fun. I even learned a few Vietnamese words!',vi:'Đi chợ thật sự rất vui. Tôi còn học được vài câu tiếng Việt!'}},
+ {n:'王芳 (Wang Fang)',c:['China','Trung Quốc'],img:'assets/highnoon-of-mme-thuy-iced-tea-23.jpg',place:['Iced tea, Cầu Giấy','Trà đá, Cầu Giấy'],lang:'zh',q:'和学生一起坐在路边喝冰茶，感觉自己就像本地人一样。',tr:{en:'Sitting by the road drinking iced tea with a student, I felt just like a local.',vi:'Ngồi vỉa hè uống trà đá cùng bạn sinh viên, tôi thấy mình như người địa phương.'}},
+ {n:'Lucas Martin',c:['France','Pháp'],img:'assets/hanoi-temple-of-literature.jpg',place:['Temple visit, Old Quarter','Thăm đền, Phố Cổ'],lang:'fr',q:'Une balade simple et authentique, loin des circuits touristiques.',tr:{en:'A simple, authentic walk, far from the tourist trail.',vi:'Một buổi dạo bộ giản dị và chân thật, tránh xa những tour du lịch quen thuộc.'}},
+ {n:'Daniel Reid',c:['Australia','Úc'],img:'assets/vietnam-hanoi-streets-of-central-hanoi-2.jpg',place:['Old streets, Old Quarter','Phố cổ'],lang:'en',q:'Flexible, friendly and fair value for a small group. We changed the route twice and nobody minded.',tr:{vi:'Linh hoạt, thân thiện và chi phí hợp lý cho nhóm nhỏ. Chúng tôi đổi lộ trình hai lần mà không ai phiền lòng.'}}];
+const LANGNAME={en:['English','Tiếng Anh'],ja:['Japanese','Tiếng Nhật'],ko:['Korean','Tiếng Hàn'],zh:['Chinese','Tiếng Trung'],fr:['French','Tiếng Pháp']};
+let rvI=0,rvTimer=0;
+function showReview(i){
+  rvI=(i+REVIEWS.length)%REVIEWS.length;const r=REVIEWS[rvI];
+  const tr=LANG==='vi'?r.tr.vi:r.tr.en;
+  $('#rvCard').innerHTML=`<div class="ph"><img src="${r.img}" alt="" loading="lazy"><span class="place"><svg width="14" height="14" aria-hidden="true"><use href="#s-pin"/></svg>${t(r.place[0],r.place[1])}</span></div>
+   <div class="bd"><div class="who"><b>${r.n}</b><span class="stars" aria-label="5/5">★★★★★</span></div>
+   <p class="from">${t(r.c[0],r.c[1])}, ${t('written in','viết bằng')} ${t(LANGNAME[r.lang][0],LANGNAME[r.lang][1])}</p>
+   <p class="q" lang="${r.lang}">“${r.q}”</p>${tr?`<p class="tr">${t('Translation','Dịch')}: ${tr}</p>`:''}</div>`;
+  $('#rvDots').innerHTML=REVIEWS.map((_,k)=>`<i class="${k===rvI?'on':''}"></i>`).join('');
+}
+$('#rvPrev').onclick=()=>{showReview(rvI-1);restartRv()};$('#rvNext').onclick=()=>{showReview(rvI+1);restartRv()};
+function restartRv(){clearInterval(rvTimer);if(!reduced)rvTimer=setInterval(()=>{if(PAGE==='register'&&!document.hidden)showReview(rvI+1)},7000)}
+showReview(0);restartRv();placeholders();
+
 /* ---------- language switch: English / Vietnamese ---------- */
 const bLang=$('#bLang');
 function themeLabel(next){const dark=(next||theme)==='dark';bTheme.textContent=dark?t('Light','Nền sáng'):t('Dark','Nền tối')}
@@ -1812,7 +2030,7 @@ function applyLang(){
   document.querySelectorAll('[data-vi]').forEach(el=>{if(el.dataset.en==null)el.dataset.en=el.innerHTML;el.innerHTML=LANG==='vi'?el.dataset.vi:el.dataset.en});
   bLang.querySelectorAll('b').forEach(b=>b.classList.toggle('on',b.textContent.toLowerCase()===LANG));
   themeLabel(drop?drop.to:theme);
-  renderPeople();fillForm();drawMap(curRoute);
+  renderPeople();fillForm();drawMap(curRoute);showReview(rvI);placeholders();
   if(state!=='closed'&&infoIdx>=0)fillProject(infoIdx);
   if(openIdx>=0)fillThumbs(openIdx);
   capIdx=-1;readUiRects();
@@ -1829,7 +2047,7 @@ layout();
 loadPhotos();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layout();capIdx=-1});
 requestAnimationFrame(t=>{last=t/1000;frame(t)});
-ringVis();})();
+ringVis();route(true);})();
 </script>
 </body>
 </html>
