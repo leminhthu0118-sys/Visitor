@@ -591,6 +591,15 @@ body.modal{overflow:hidden}
 .dlg .step1 select{border-color:#3f7fd1!important;background:#f3f8fe!important;font-weight:600}
 .dlg .hint{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 @media (max-width:640px){#hdr #ctl .regbtn{padding:7px 10px;font-size:13px}#hdr #ctl{gap:8px!important}}
+
+/* ===== v8: book page ===== */
+.reg-grid.one .reg-cards{grid-template-columns:minmax(0,1fr);max-width:640px;margin:auto}
+.book-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;max-width:1100px;margin:8px auto 0;align-items:stretch}
+.book-pic{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.book-pic img{width:100%;height:100%;min-height:320px;object-fit:cover;border-radius:24px;display:block}
+.book-pic img+img{margin-top:48px;height:calc(100% - 48px)}
+#hdr #ctl .book.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 45%,transparent)}
+@media (max-width:1000px){.book-grid{grid-template-columns:minmax(0,1fr)}.book-pic img{min-height:220px}}
 </style>
 </head>
 <body>
@@ -838,11 +847,10 @@ body.modal{overflow:hidden}
 </section>
 
 </div>
-<div class="pg" data-page="register" style="--bg:url(assets/bun-cha-hanoi.jpg)" hidden>
-<section class="band register" id="register" aria-labelledby="h-reg">
-  <div class="center"><span class="lab" data-vi="Đăng ký">Register</span><h2 id="h-reg" data-vi="Đặt một chuyến đi, hoặc đồng hành cùng chúng mình">Book a walk, or walk with us</h2></div>
-  <div class="reg-grid solo">
-    <div class="reg-cards">
+<div class="pg" data-page="book" style="--bg:url(assets/vietnam-hanoi-streets-of-central-hanoi-2.jpg)" hidden>
+<section class="band book-band" id="bookpage" aria-labelledby="h-book">
+  <div class="center"><span class="lab" data-vi="Đặt tour">Book a walk</span><h2 id="h-book" data-vi="Dạo Hà Nội cùng một sinh viên">Walk Hanoi with a student</h2></div>
+  <div class="book-grid">
       <article class="reg-card tour">
         <svg class="ico" aria-hidden="true"><use href="#s-pin"/></svg>
         <h3 data-vi="Đăng ký tour">Book a walk</h3>
@@ -856,6 +864,15 @@ body.modal{overflow:hidden}
         <button class="cta gold big" type="button" data-open="dlgBook" data-vi="Đăng ký tour">Book a walk</button>
         <a class="more" href="#/companions" data-vi="Xem hồ sơ người đồng hành">See the companions' profiles</a>
       </article>
+    <figure class="book-pic"><img src="assets/egg-coffee-in-hanoi.jpg" alt="Egg coffee in Hanoi" loading="lazy" width="1080" height="1920"><img src="assets/bun-cha-hanoi.jpg" alt="Bún chả in Hanoi" loading="lazy" width="1920" height="1280"></figure>
+  </div>
+</section>
+</div>
+<div class="pg" data-page="register" style="--bg:url(assets/bun-cha-hanoi.jpg)" hidden>
+<section class="band register" id="register" aria-labelledby="h-reg">
+  <div class="center"><span class="lab" data-vi="Đăng ký">Register</span><h2 id="h-reg" data-vi="Đặt một chuyến đi, hoặc đồng hành cùng chúng mình">Book a walk, or walk with us</h2></div>
+  <div class="reg-grid solo one">
+    <div class="reg-cards">
       <article class="reg-card vol">
         <svg class="ico" aria-hidden="true"><use href="#s-compass"/></svg>
         <h3 data-vi="Đăng ký tình nguyện viên">Volunteer sign-up</h3>
@@ -884,7 +901,7 @@ body.modal{overflow:hidden}
       <article class="rv-card" id="rvCard" aria-live="polite"></article>
       <div class="rv-nav"><button type="button" id="rvPrev" aria-label="Previous review">←</button><span id="rvDots"></span><button type="button" id="rvNext" aria-label="Next review">→</button></div>
     </aside>
-  <p class="center cp" style="margin-top:24px"><a class="cta gold" href="#/register" data-vi="Đăng ký tour">Book a walk</a></p>
+  <p class="center cp" style="margin-top:24px"><a class="cta gold" href="#/book" data-vi="Đăng ký tour">Book a walk</a></p>
 </section>
 </div>
 <div class="pg" data-page="faq" style="--bg:url(assets/hanoi-temple-of-literature.jpg)" hidden>
@@ -1798,7 +1815,7 @@ addEventListener('keydown',e=>{
 backEl.addEventListener('click',closeProject);
 document.getElementById('home').addEventListener('click',e=>{e.preventDefault();closeProject();if(location.hash!=='#/home')location.hash='#/home';else go('home')});
 bFront.addEventListener('click',()=>{if(state==='closed')tilt=0});
-bLoad.addEventListener('click',()=>{closeProject();openDlg('dlgBook')});
+bLoad.addEventListener('click',()=>{closeProject();if(location.hash!=='#/book')location.hash='#/book';else go('book')});
 let rzT=0;
 addEventListener('resize',()=>{cancelAnimationFrame(rzT);rzT=requestAnimationFrame(layout)});
 
@@ -1987,13 +2004,13 @@ addEventListener('resize',fitBig);
 
 
 /* ---------- pages, dialogs, reviews ---------- */
-const PAGES=['home','about','routes','companions','how','prices','register','reviews','faq'];
+const PAGES=['home','about','routes','companions','how','prices','book','register','reviews','faq'];
 function go(pg,opt){
   if(!PAGES.includes(pg))pg='home';
   const changed=pg!==PAGE;PAGE=pg;document.body.dataset.page=pg;
   document.querySelectorAll('.pg').forEach(el=>el.hidden=el.dataset.page!==pg);
   document.querySelectorAll('#nav a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===pg));
-  $('#bReg').classList.toggle('on',pg==='register');
+  $('#bReg').classList.toggle('on',pg==='register');$('#bLoad').classList.toggle('on',pg==='book');
   closeProject();layout();
   if(pg==='routes')drawMap(curRoute);
   const navTop=$('#hdr').offsetTop;
