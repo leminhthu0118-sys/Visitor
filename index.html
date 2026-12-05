@@ -600,6 +600,8 @@ body.modal{overflow:hidden}
 .book-pic img+img{margin-top:48px;height:calc(100% - 48px)}
 #hdr #ctl .book.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 45%,transparent)}
 @media (max-width:1000px){.book-grid{grid-template-columns:minmax(0,1fr)}.book-pic img{min-height:220px}}
+#bookpage{padding-bottom:40px}
+#bookpage+.find-band{padding-top:40px}
 </style>
 </head>
 <body>
@@ -631,7 +633,7 @@ body.modal{overflow:hidden}
 <div id="banner"><a id="home" href="#/home" aria-label="Cultural Companion, home"><img src="assets/brand/logo-banner.png" alt="Cultural Companion. Local footprints, global connections." width="1100" height="374"><h1 class="sr" data-c="ink">Cultural Companion</h1></a></div>
 <header id="hdr">
   <nav id="nav" aria-label="Pages">
-    <a href="#/home" data-p="home" data-vi="Trang chủ">Home</a><a href="#/about" data-p="about" data-vi="Giới thiệu">About</a><a href="#/routes" data-p="routes" data-vi="Tuyến đi">Routes</a><a href="#/companions" data-p="companions" data-vi="Người đồng hành">Companions</a><a href="#/how" data-p="how" data-vi="Cách hoạt động">How it works</a><a href="#/prices" data-p="prices" data-vi="Chi phí">Prices</a><a href="#/reviews" data-p="reviews" data-vi="Đánh giá">Reviews</a><a href="#/faq" data-p="faq" data-vi="Hỏi đáp">FAQ</a><a href="#contact" data-vi="Liên hệ">Contact</a>
+    <a href="#/home" data-p="home" data-vi="Trang chủ">Home</a><a href="#/about" data-p="about" data-vi="Giới thiệu">About</a><a href="#/routes" data-p="routes" data-vi="Tuyến đi">Routes</a><a href="#/how" data-p="how" data-vi="Cách hoạt động">How it works</a><a href="#/prices" data-p="prices" data-vi="Chi phí">Prices</a><a href="#/reviews" data-p="reviews" data-vi="Đánh giá">Reviews</a><a href="#/faq" data-p="faq" data-vi="Hỏi đáp">FAQ</a><a href="#contact" data-vi="Liên hệ">Contact</a>
   </nav>
   <div id="ctl">
     <button id="bLang" type="button" aria-label="Language / Ngôn ngữ"><b class="on">EN</b><i>/</i><b>VI</b></button>
@@ -666,7 +668,7 @@ body.modal{overflow:hidden}
     <h2 id="h-intro">Local footprints, <span>global connections.</span></h2>
     <p class="sub" data-vi="Mỗi bước chân ULIS, kết nối thế giới với ngõ ngách Hà Nội.">Every ULIS step connects the world with Hanoi's alleys.</p>
     <p class="lead" data-vi="Kết nối với sinh viên ngoại ngữ bản địa cho những buổi dạo bộ thoải mái qua ngõ nhỏ, chợ dân sinh, ẩm thực đường phố và nhịp sống thường ngày của Hà Nội. Giao lưu văn hóa theo nhóm nhỏ (1 đến 4 khách, khoảng 2,5 đến 3 giờ), một dự án thử nghiệm do sinh viên thực hiện.">Connect with local language students for casual walks through Hanoi's hidden alleys, neighborhood markets, street food and everyday culture. Small-group cultural exchange (1 to 4 guests, about 2.5 to 3 hours), a student-led prototype.</p>
-    <div class="btns"><a class="cta gold" href="#/companions" data-vi="Tìm người đồng hành">Find a companion</a><a class="cta line" href="#ring" data-vi="Xem các địa điểm">See the places</a></div>
+    <div class="btns"><a class="cta gold" href="#/book/find" data-vi="Tìm người đồng hành">Find a companion</a><a class="cta line" href="#ring" data-vi="Xem các địa điểm">See the places</a></div>
   </div>
   <div class="in-art" aria-hidden="true">
     <svg viewBox="0 0 560 560">
@@ -776,27 +778,6 @@ body.modal{overflow:hidden}
 </section>
 
 </div>
-<div class="pg" data-page="companions" style="--bg:url(assets/vietnam-hanoi-life-on-the-streets-of.jpg)" hidden>
-<section class="band find-band" id="find" aria-labelledby="h-find">
-  <div class="find">
-    <span class="lab" data-vi="Tìm người đồng hành">Find your companion</span>
-    <h2 id="h-find" style="max-width:none" data-vi="Chọn người đi cùng bạn">Choose who walks with you</h2>
-    <p class="cp" style="margin-top:16px" data-vi="Lọc theo ngôn ngữ, tuyến và ngày, xem hồ sơ từng bạn sinh viên, rồi bấm Chọn để mở biểu mẫu đặt lịch. Chỉ mất chưa đến hai phút.">Filter by language, route and day, look at each student's profile, then press Choose to open the booking form. It should take under two minutes.</p>
-    <div class="filters">
-      <div><span class="lab" style="margin:0" data-vi="Ngôn ngữ">Language</span><div class="chips" data-f="lang"><button class="chip" type="button" data-v="" aria-pressed="true" data-vi="Tất cả">Any</button><button class="chip" type="button" data-v="English" aria-pressed="false" data-vi="Tiếng Anh">English</button><button class="chip" type="button" data-v="Korean" aria-pressed="false" data-vi="Tiếng Hàn">Korean</button><button class="chip" type="button" data-v="Chinese" aria-pressed="false" data-vi="Tiếng Trung">Chinese</button><button class="chip" type="button" data-v="Japanese" aria-pressed="false" data-vi="Tiếng Nhật">Japanese</button></div></div>
-      <div><span class="lab" style="margin:0" data-vi="Tuyến">Route</span><div class="chips" data-f="route"><button class="chip" type="button" data-v="" aria-pressed="true" data-vi="Tất cả">Any</button><button class="chip" type="button" data-v="cg" aria-pressed="false">Cầu Giấy</button><button class="chip" type="button" data-v="oq" aria-pressed="false" data-vi="Phố Cổ">Old Quarter</button></div></div>
-      <div><span class="lab" style="margin:0" data-vi="Rảnh vào">Free on</span><div class="chips" data-f="day"><button class="chip" type="button" data-v="" aria-pressed="true" data-vi="Ngày bất kỳ">Any day</button><button class="chip" type="button" data-v="wk" aria-pressed="false" data-vi="Tối trong tuần">Weekday evenings</button><button class="chip" type="button" data-v="sat" aria-pressed="false" data-vi="Thứ Bảy">Saturday</button><button class="chip" type="button" data-v="sun" aria-pressed="false" data-vi="Chủ Nhật">Sunday</button></div></div>
-    </div>
-    <div class="fgrid">
-      <div>
-        <div class="plist" id="plist" aria-live="polite"></div>
-        <p class="fine" style="margin-top:16px" data-vi="Đây là hồ sơ mẫu để minh họa cách trang hoạt động. Những người đồng hành đầu tiên sẽ được công bố khi website ra mắt (1 đến 7/12/2026), sau khi tuyển chọn và tập huấn.">These are sample profiles to show how the page works. The first real companions are announced when the site launches, 1 to 7 December 2026, after selection and training.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-</div>
 <div class="pg" data-page="how" style="--bg:url(assets/hanoi-train-street-20250208.jpg)" hidden>
 <section class="band how" id="how" aria-labelledby="h-how">
   <svg class="link l" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path d="M920 0 C 920 70, 80 30, 80 110"/></svg>
@@ -862,9 +843,27 @@ body.modal{overflow:hidden}
           <dt data-vi="Phí">Fee</dt><dd data-vi="300.000 đến 450.000 đồng mỗi nhóm">300,000 to 450,000 VND per group</dd>
         </dl>
         <button class="cta gold big" type="button" data-open="dlgBook" data-vi="Đăng ký tour">Book a walk</button>
-        <a class="more" href="#/companions" data-vi="Xem hồ sơ người đồng hành">See the companions' profiles</a>
+        <a class="more" href="#/book/find" data-vi="Xem hồ sơ người đồng hành bên dưới">See the companions below</a>
       </article>
     <figure class="book-pic"><img src="assets/egg-coffee-in-hanoi.jpg" alt="Egg coffee in Hanoi" loading="lazy" width="1080" height="1920"><img src="assets/bun-cha-hanoi.jpg" alt="Bún chả in Hanoi" loading="lazy" width="1920" height="1280"></figure>
+  </div>
+</section>
+<section class="band find-band" id="find" aria-labelledby="h-find">
+  <div class="find">
+    <span class="lab" data-vi="Tìm người đồng hành">Find your companion</span>
+    <h2 id="h-find" style="max-width:none" data-vi="Chọn người đi cùng bạn">Choose who walks with you</h2>
+    <p class="cp" style="margin-top:16px" data-vi="Lọc theo ngôn ngữ, tuyến và ngày, xem hồ sơ từng bạn sinh viên, rồi bấm Chọn để mở biểu mẫu đặt lịch. Chỉ mất chưa đến hai phút.">Filter by language, route and day, look at each student's profile, then press Choose to open the booking form. It should take under two minutes.</p>
+    <div class="filters">
+      <div><span class="lab" style="margin:0" data-vi="Ngôn ngữ">Language</span><div class="chips" data-f="lang"><button class="chip" type="button" data-v="" aria-pressed="true" data-vi="Tất cả">Any</button><button class="chip" type="button" data-v="English" aria-pressed="false" data-vi="Tiếng Anh">English</button><button class="chip" type="button" data-v="Korean" aria-pressed="false" data-vi="Tiếng Hàn">Korean</button><button class="chip" type="button" data-v="Chinese" aria-pressed="false" data-vi="Tiếng Trung">Chinese</button><button class="chip" type="button" data-v="Japanese" aria-pressed="false" data-vi="Tiếng Nhật">Japanese</button></div></div>
+      <div><span class="lab" style="margin:0" data-vi="Tuyến">Route</span><div class="chips" data-f="route"><button class="chip" type="button" data-v="" aria-pressed="true" data-vi="Tất cả">Any</button><button class="chip" type="button" data-v="cg" aria-pressed="false">Cầu Giấy</button><button class="chip" type="button" data-v="oq" aria-pressed="false" data-vi="Phố Cổ">Old Quarter</button></div></div>
+      <div><span class="lab" style="margin:0" data-vi="Rảnh vào">Free on</span><div class="chips" data-f="day"><button class="chip" type="button" data-v="" aria-pressed="true" data-vi="Ngày bất kỳ">Any day</button><button class="chip" type="button" data-v="wk" aria-pressed="false" data-vi="Tối trong tuần">Weekday evenings</button><button class="chip" type="button" data-v="sat" aria-pressed="false" data-vi="Thứ Bảy">Saturday</button><button class="chip" type="button" data-v="sun" aria-pressed="false" data-vi="Chủ Nhật">Sunday</button></div></div>
+    </div>
+    <div class="fgrid">
+      <div>
+        <div class="plist" id="plist" aria-live="polite"></div>
+        <p class="fine" style="margin-top:16px" data-vi="Đây là hồ sơ mẫu để minh họa cách trang hoạt động. Những người đồng hành đầu tiên sẽ được công bố khi website ra mắt (1 đến 7/12/2026), sau khi tuyển chọn và tập huấn.">These are sample profiles to show how the page works. The first real companions are announced when the site launches, 1 to 7 December 2026, after selection and training.</p>
+      </div>
+    </div>
   </div>
 </section>
 </div>
@@ -1885,7 +1884,7 @@ document.querySelectorAll('.chips[data-f]').forEach(g=>g.addEventListener('click
 }));
 plist.addEventListener('click',e=>{
   const b=e.target.closest('.pick');if(!b)return;
-  const i=+b.dataset.i;chosen=chosen===i?null:i;renderPeople();fillForm();
+  const i=+b.dataset.i;chosen=chosen===i?null:i;if(flt.lang)fL.value=flt.lang;renderPeople();fillForm();
   if(chosen!=null)openDlg('dlgBook');
 });
 [fR,fN].forEach(x=>x.addEventListener('change',summary));
@@ -2004,7 +2003,7 @@ addEventListener('resize',fitBig);
 
 
 /* ---------- pages, dialogs, reviews ---------- */
-const PAGES=['home','about','routes','companions','how','prices','book','register','reviews','faq'];
+const PAGES=['home','about','routes','how','prices','book','register','reviews','faq'];
 function go(pg,opt){
   if(!PAGES.includes(pg))pg='home';
   const changed=pg!==PAGE;PAGE=pg;document.body.dataset.page=pg;
@@ -2020,7 +2019,8 @@ function go(pg,opt){
 }
 function route(first){
   const h=location.hash;
-  if(h.startsWith('#/'))go(h.slice(2));
+  if(h==='#/companions'||h==='#/book/find'){go('book');const f=document.getElementById('find');scrollTo({top:f.getBoundingClientRect().top+scrollY-70,behavior:'auto'})}
+  else if(h.startsWith('#/'))go(h.slice(2));
   else if(h==='#ring')go('home',{ring:true});
   else if(h==='#contact'){if(first)go('home');document.getElementById('contact').scrollIntoView({behavior:'auto'})}
   else if(first)go('home');
