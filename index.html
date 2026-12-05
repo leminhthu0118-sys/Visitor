@@ -581,6 +581,16 @@ body.modal{overflow:hidden}
   .dlg .book{padding:24px 18px 20px}
 }
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* ===== v7 ===== */
+#hdr #ctl .regbtn{display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);color:var(--ink);font:700 14px/1 Roboto,sans-serif;text-decoration:none;transition:background-color .2s,color .2s}
+#hdr #ctl .regbtn:hover,#hdr #ctl .regbtn.on{background:var(--ink);color:var(--page)}
+.reg-grid.solo{grid-template-columns:minmax(0,1fr);max-width:1100px}
+.reviews-band .reviews{max-width:560px;margin:8px auto 0}
+.dlg .step1 span{font-weight:700;color:var(--ink)}
+.dlg .step1 select{border-color:#3f7fd1!important;background:#f3f8fe!important;font-weight:600}
+.dlg .hint{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+@media (max-width:640px){#hdr #ctl .regbtn{padding:7px 10px;font-size:13px}#hdr #ctl{gap:8px!important}}
 </style>
 </head>
 <body>
@@ -612,10 +622,11 @@ body.modal{overflow:hidden}
 <div id="banner"><a id="home" href="#/home" aria-label="Cultural Companion, home"><img src="assets/brand/logo-banner.png" alt="Cultural Companion. Local footprints, global connections." width="1100" height="374"><h1 class="sr" data-c="ink">Cultural Companion</h1></a></div>
 <header id="hdr">
   <nav id="nav" aria-label="Pages">
-    <a href="#/home" data-p="home" data-vi="Trang chủ">Home</a><a href="#/about" data-p="about" data-vi="Giới thiệu">About</a><a href="#/routes" data-p="routes" data-vi="Tuyến đi">Routes</a><a href="#/companions" data-p="companions" data-vi="Người đồng hành">Companions</a><a href="#/how" data-p="how" data-vi="Cách hoạt động">How it works</a><a href="#/prices" data-p="prices" data-vi="Chi phí">Prices</a><a href="#/register" data-p="register" class="reg" data-vi="Đăng ký">Register</a><a href="#/faq" data-p="faq" data-vi="Hỏi đáp">FAQ</a><a href="#contact" data-vi="Liên hệ">Contact</a>
+    <a href="#/home" data-p="home" data-vi="Trang chủ">Home</a><a href="#/about" data-p="about" data-vi="Giới thiệu">About</a><a href="#/routes" data-p="routes" data-vi="Tuyến đi">Routes</a><a href="#/companions" data-p="companions" data-vi="Người đồng hành">Companions</a><a href="#/how" data-p="how" data-vi="Cách hoạt động">How it works</a><a href="#/prices" data-p="prices" data-vi="Chi phí">Prices</a><a href="#/reviews" data-p="reviews" data-vi="Đánh giá">Reviews</a><a href="#/faq" data-p="faq" data-vi="Hỏi đáp">FAQ</a><a href="#contact" data-vi="Liên hệ">Contact</a>
   </nav>
   <div id="ctl">
     <button id="bLang" type="button" aria-label="Language / Ngôn ngữ"><b class="on">EN</b><i>/</i><b>VI</b></button>
+    <a id="bReg" href="#/register" class="regbtn" data-vi="Đăng ký">Register</a>
     <button id="bLoad" type="button" class="book" data-vi="Đặt lịch">Book a walk</button>
   </div>
 </header>
@@ -830,13 +841,7 @@ body.modal{overflow:hidden}
 <div class="pg" data-page="register" style="--bg:url(assets/bun-cha-hanoi.jpg)" hidden>
 <section class="band register" id="register" aria-labelledby="h-reg">
   <div class="center"><span class="lab" data-vi="Đăng ký">Register</span><h2 id="h-reg" data-vi="Đặt một chuyến đi, hoặc đồng hành cùng chúng mình">Book a walk, or walk with us</h2></div>
-  <div class="reg-grid">
-    <aside class="reviews" aria-labelledby="h-rev">
-      <h3 id="h-rev" data-vi="Du khách nói gì">What guests say</h3>
-      <p class="fine sample" data-vi="Đánh giá mẫu, minh họa cách đánh giá của khách sẽ hiển thị. Đánh giá thật sẽ có sau những chuyến đi đầu tiên.">Sample reviews, written to show how guest reviews will appear. Real reviews come after the first walks.</p>
-      <article class="rv-card" id="rvCard" aria-live="polite"></article>
-      <div class="rv-nav"><button type="button" id="rvPrev" aria-label="Previous review">←</button><span id="rvDots"></span><button type="button" id="rvNext" aria-label="Next review">→</button></div>
-    </aside>
+  <div class="reg-grid solo">
     <div class="reg-cards">
       <article class="reg-card tour">
         <svg class="ico" aria-hidden="true"><use href="#s-pin"/></svg>
@@ -868,6 +873,18 @@ body.modal{overflow:hidden}
       </article>
     </div>
   </div>
+</section>
+</div>
+<div class="pg" data-page="reviews" style="--bg:url(assets/egg-coffee-in-hanoi.jpg)" hidden>
+<section class="band reviews-band" id="reviews" aria-labelledby="h-reviews">
+  <div class="center"><span class="lab" data-vi="Đánh giá">Reviews</span><h2 id="h-reviews" data-vi="Cảm nhận của du khách">What guests say</h2></div>
+    <aside class="reviews" aria-labelledby="h-rev">
+      <h3 id="h-rev" data-vi="Đánh giá từ du khách">Guest reviews</h3>
+      <p class="fine sample" data-vi="Đánh giá mẫu, minh họa cách đánh giá của khách sẽ hiển thị. Đánh giá thật sẽ có sau những chuyến đi đầu tiên.">Sample reviews, written to show how guest reviews will appear. Real reviews come after the first walks.</p>
+      <article class="rv-card" id="rvCard" aria-live="polite"></article>
+      <div class="rv-nav"><button type="button" id="rvPrev" aria-label="Previous review">←</button><span id="rvDots"></span><button type="button" id="rvNext" aria-label="Next review">→</button></div>
+    </aside>
+  <p class="center cp" style="margin-top:24px"><a class="cta gold" href="#/register" data-vi="Đăng ký tour">Book a walk</a></p>
 </section>
 </div>
 <div class="pg" data-page="faq" style="--bg:url(assets/hanoi-temple-of-literature.jpg)" hidden>
@@ -912,12 +929,12 @@ body.modal{overflow:hidden}
         <h3 id="bTitle">Any companion</h3>
         <p class="fine" id="bSub">We match you with a student who speaks your language.</p>
         <div class="bf">
+          <label class="full step1"><span data-vi="1. Chọn ngôn ngữ bạn muốn dùng">1. Choose your language</span><select id="fLang"></select></label>
+          <label class="full"><span data-vi="2. Chọn người đồng hành">2. Choose a companion</span><select id="fComp"></select><small class="hint" id="cHint"></small></label>
           <label><span data-vi="Họ và tên *">Full name *</span><input id="fName" autocomplete="name" required data-ph="Your name|Nhập họ và tên"></label>
           <label><span data-vi="Số điện thoại *">Phone *</span><input id="fPhone" type="tel" autocomplete="tel" required data-ph="Phone or WhatsApp|Nhập số điện thoại"></label>
           <label class="full"><span data-vi="Email *">Email *</span><input id="fMail" type="email" autocomplete="email" required data-ph="you@example.com|Nhập email"></label>
-          <label class="full"><span data-vi="Người đồng hành">Companion</span><select id="fComp"></select></label>
-          <label class="full"><span data-vi="Tuyến">Route</span><select id="fRoute"></select></label>
-          <label><span data-vi="Ngôn ngữ">Language</span><select id="fLang"></select></label>
+          <label><span data-vi="Tuyến">Route</span><select id="fRoute"></select></label>
           <label><span data-vi="Số khách">Guests</span><select id="fN"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
           <label><span data-vi="Ngày *">Date *</span><input type="date" id="fDate" required></label>
           <label><span data-vi="Giờ bắt đầu">Start</span><select id="fTime"><option value="08:30" data-vi="Sáng, 08:30">Morning, 08:30</option><option value="14:00" data-vi="Chiều, 14:00">Afternoon, 14:00</option><option value="17:30" data-vi="Chiều tối, 17:30">Evening, 17:30</option></select></label>
@@ -1823,16 +1840,20 @@ function renderPeople(){
     :`<p class="empty">${t('No companion matches all three filters yet. Clear one, or send a request with “Any companion” and we will find someone.','Chưa có người đồng hành khớp cả ba bộ lọc. Hãy bỏ bớt một bộ lọc, hoặc gửi yêu cầu với “Bất kỳ ai”, chúng mình sẽ tìm giúp bạn.')}</p>`;
 }
 function fillForm(){
+  const ALL=['English','Korean','Chinese','Japanese'];
+  let lang=fL.value||flt.lang||'English';
   const p=chosen==null?null:PEOPLE[chosen];
-  const routes=p?p.r:['cg','oq'],langs=p?p.l.map(x=>x[0]):['English','Korean','Chinese','Japanese'];
-  const keepR=fR.value,keepL=flt.lang&&langs.includes(flt.lang)?flt.lang:fL.value;
+  if(p&&!p.l.some(x=>x[0]===lang))lang=p.l[0][0]; // a chosen companion sets a language they speak
+  fL.innerHTML=ALL.map(l=>`<option value="${l}">${lname(l)}</option>`).join('');fL.value=lang;
+  const match=PEOPLE.map((q,k)=>[q,k]).filter(([q])=>q.l.some(x=>x[0]===lang));
+  fComp.innerHTML=`<option value="">${t('Any companion who speaks ','Bất kỳ ai nói ')+lname(lang)}</option>`+match.map(([q,k])=>`<option value="${k}">${q.n}, ${t('free','rảnh')} ${q.d.map(dname).join(', ')}</option>`).join('');
+  fComp.value=chosen==null?'':String(chosen);
+  $('#cHint').textContent=t(`${match.length} companion${match.length===1?'':'s'} speak ${lname(lang)}.`,`${match.length} người đồng hành nói ${lname(lang)}.`);
+  const routes=p?p.r:['cg','oq'],keepR=fR.value||flt.route;
   fR.innerHTML=routes.map(r=>`<option value="${r}">${rname(r)}</option>`).join('');
-  fL.innerHTML=langs.map(l=>`<option value="${l}">${lname(l)}</option>`).join('');
-  if(routes.includes(keepR||flt.route))fR.value=keepR||flt.route;
-  if(langs.includes(keepL))fL.value=keepL;
-  fComp.innerHTML=`<option value="">${t('Any companion who speaks my language','Bất kỳ ai nói ngôn ngữ của tôi')}</option>`+PEOPLE.map((q,k)=>`<option value="${k}">${q.n}</option>`).join('');fComp.value=chosen==null?'':String(chosen);
-  $('#bTitle').textContent=p?t('Walk with ','Đi cùng ')+p.n:t('Any companion','Bất kỳ ai');
-  $('#bSub').textContent=p?`${t('Usually free','Thường rảnh')}: ${p.d.map(dname).join(', ')}.`:t('We match you with a student who speaks your language.','Chúng mình sẽ ghép bạn với sinh viên nói ngôn ngữ của bạn.');
+  if(routes.includes(keepR))fR.value=keepR;
+  $('#bTitle').textContent=p?t('Walk with ','Đi cùng ')+p.n:t('Book a walk','Đăng ký tour');
+  $('#bSub').textContent=p?`${t('Usually free','Thường rảnh')}: ${p.d.map(dname).join(', ')}.`:t('Pick a language first, then a companion who speaks it.','Chọn ngôn ngữ trước, rồi chọn người đồng hành nói ngôn ngữ đó.');
   summary();
 }
 function summary(){
@@ -1850,7 +1871,8 @@ plist.addEventListener('click',e=>{
   const i=+b.dataset.i;chosen=chosen===i?null:i;renderPeople();fillForm();
   if(chosen!=null)openDlg('dlgBook');
 });
-[fR,fL,fN].forEach(x=>x.addEventListener('change',summary));
+[fR,fN].forEach(x=>x.addEventListener('change',summary));
+fL.addEventListener('change',()=>{const q=chosen==null?null:PEOPLE[chosen];if(q&&!q.l.some(x=>x[0]===fL.value)){chosen=null;renderPeople()}fillForm()});
 fComp.addEventListener('change',()=>{chosen=fComp.value===''?null:+fComp.value;renderPeople();fillForm()});
 fD.min=new Date(Date.now()+864e5).toISOString().slice(0,10);
 $('#book').addEventListener('submit',e=>{
@@ -1965,12 +1987,13 @@ addEventListener('resize',fitBig);
 
 
 /* ---------- pages, dialogs, reviews ---------- */
-const PAGES=['home','about','routes','companions','how','prices','register','faq'];
+const PAGES=['home','about','routes','companions','how','prices','register','reviews','faq'];
 function go(pg,opt){
   if(!PAGES.includes(pg))pg='home';
   const changed=pg!==PAGE;PAGE=pg;document.body.dataset.page=pg;
   document.querySelectorAll('.pg').forEach(el=>el.hidden=el.dataset.page!==pg);
   document.querySelectorAll('#nav a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===pg));
+  $('#bReg').classList.toggle('on',pg==='register');
   closeProject();layout();
   if(pg==='routes')drawMap(curRoute);
   const navTop=$('#hdr').offsetTop;
@@ -2027,7 +2050,7 @@ function showReview(i){
   $('#rvDots').innerHTML=REVIEWS.map((_,k)=>`<i class="${k===rvI?'on':''}"></i>`).join('');
 }
 $('#rvPrev').onclick=()=>{showReview(rvI-1);restartRv()};$('#rvNext').onclick=()=>{showReview(rvI+1);restartRv()};
-function restartRv(){clearInterval(rvTimer);if(!reduced)rvTimer=setInterval(()=>{if(PAGE==='register'&&!document.hidden)showReview(rvI+1)},7000)}
+function restartRv(){clearInterval(rvTimer);if(!reduced)rvTimer=setInterval(()=>{if(PAGE==='reviews'&&!document.hidden)showReview(rvI+1)},7000)}
 showReview(0);restartRv();placeholders();
 
 /* ---------- language switch: English / Vietnamese ---------- */
