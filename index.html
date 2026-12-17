@@ -667,6 +667,7 @@ body.modal{overflow:hidden}
 </svg>
 
 <div class="pg" data-page="home" id="pg-home">
+<div id="ring" aria-label="Ring of places" role="region"></div>
 <section id="intro" aria-labelledby="h-intro">
   <div class="in-copy">
     <p class="lab" data-vi="Dự án của sinh viên ULIS, Hà Nội">A student project from ULIS, Hanoi</p>
@@ -709,9 +710,8 @@ body.modal{overflow:hidden}
     </svg>
   </div>
 </section>
-<div id="ring" aria-label="Ring of places" role="region"></div>
 </div>
-<a id="more" href="#/about" data-vi="Xem giới thiệu">Next: About</a>
+<a id="more" href="#intro" data-vi="Cuộn để xoay vòng ảnh, cuộn tiếp để xem thêm">Scroll to turn the ring, keep scrolling for more</a>
 <main id="land">
 
 <div class="pg" data-page="about" style="--bg:url(assets/vietnam-hanoi-streets-of-central-hanoi-2.jpg)" hidden>
@@ -1405,6 +1405,7 @@ function fillProject(i){
 projEl.querySelectorAll('.t').forEach((e,i)=>e.style.setProperty('--i',i));
 function openProject(i){
   if(state==='open')return;
+  if(PAGE==='home'&&scrollY<introH)scrollTo({top:introH,behavior:'auto'});
   const now=T();
   // turn the chosen print to the front by the shorter way
   turn.target=Math.round(turn.target);lastWheel=0;
@@ -1491,7 +1492,8 @@ function camera(P){
     pan=mix(0,(W/2-b.cx)/b.zoom,P),shift=mix(.0714*H0*Math.cos(cam.p.x),0,P);
   const f=1/Math.tan(15*DEG),nr=20,fr=16000;
   Pm.fill(0);Pm[0]=f/(W/Hh);Pm[5]=f;Pm[10]=(fr+nr)/(nr-fr);Pm[11]=-1;Pm[14]=2*fr*nr/(nr-fr);
-  Pm[9]+=2*shift/Hh;
+  const heroOff=PAGE==='home'?clamp(introH-scrollY,0,introH)*(1-P):0; // ring is the hero: keep it under the logo banner
+  Pm[9]+=2*(shift+heroOff)/Hh;
   const e=[pan,lift+Math.sin(pitch)*dist,Math.cos(pitch)*dist];
   let z=[e[0]-pan,e[1]-lift,e[2]];let l=Math.hypot(...z);z=z.map(v=>v/l);
   let x=[z[2],0,-z[0]];l=Math.hypot(...x);x=x.map(v=>v/l); // up x z with up = +Y
@@ -1791,22 +1793,22 @@ addEventListener('wheel',e=>{
   d*=e.deltaMode===1?33:e.deltaMode===2?Hh:1;
   if(!d)return;
   const y=scrollY;
-  if(Math.abs(y-introH)>2){
-    // coming into the ring from the intro or the content: stop on it so the wheel can turn it
-    const near=Math.abs(y-introH)<Hh*.85;
-    if(near&&((d>0&&y<introH&&ringAcc<n-1-1e-3)||(d<0&&y>introH&&ringAcc>1e-3))){e.preventDefault();scrollTo({top:introH,behavior:reduced?'auto':'smooth'})}
+  if(y>introH+2){
+    // coming back up from the intro: stop on the ring so the wheel can turn it back
+    const near=y-introH<Hh*.85;
+    if(near&&d<0&&ringAcc>1e-3){e.preventDefault();scrollTo({top:introH,behavior:reduced?'auto':'smooth'})}
     return; // everywhere else the page scrolls vertically as normal
   }
   if((d>0&&ringAcc>=n-1-1e-3)||(d<0&&ringAcc<=1e-3))return; // at either end: hand over to the page
   e.preventDefault();
   const i=Math.round(turn.target),dist=d>0?posToPx(i+1)-posToPx(i):posToPx(i)-posToPx(i-1);
-  const step=clamp(d/dist,-ringAcc,n-1-ringAcc);
+  const step=clamp(d/(dist*.4),-ringAcc,n-1-ringAcc); // about one print per wheel notch
   ringAcc+=step;turn.target+=step;lastWheel=T();wheelDir=Math.sign(step);
   if(lastWheel&&ringAcc>=n-1-1e-3)ringAcc=n-1;
 },{passive:false});
 addEventListener('keydown',e=>{
   if(e.key==='Escape'){closeProject();return}
-  if(PAGE!=='home'||document.body.classList.contains('modal')||Math.abs(scrollY-introH)>Hh*.3||(e.target.closest&&e.target.closest('#land,#intro,#hdr,dialog')))return; // keys read the page away from the ring
+  if(PAGE!=='home'||document.body.classList.contains('modal')||scrollY>introH+Hh*.3||(e.target.closest&&e.target.closest('#land,#intro,#hdr,dialog')))return; // keys read the page away from the ring
   const onBtn=e.target.closest&&e.target.closest('button,input,a,select,textarea');
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
     e.preventDefault();
@@ -2041,6 +2043,7 @@ function route(first){
 }
 addEventListener('hashchange',()=>route(false));
 document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById('contact').scrollIntoView({behavior:reduced?'auto':'smooth'})}));
+document.getElementById('more').addEventListener('click',e=>{e.preventDefault();const el=document.getElementById('intro');scrollTo({top:el.getBoundingClientRect().top+scrollY-58,behavior:reduced?'auto':'smooth'})});
 document.querySelector('#intro .cta.line').addEventListener('click',e=>{e.preventDefault();scrollTo({top:introH,behavior:reduced?'auto':'smooth'})});
 
 function openDlg(id){const d=document.getElementById(id);if(!d||d.open)return;closeProject();d.showModal();document.body.classList.add('modal');const f=d.querySelector('input');f&&f.focus()}
