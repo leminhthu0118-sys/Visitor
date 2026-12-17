@@ -602,6 +602,11 @@ body.modal{overflow:hidden}
 @media (max-width:1000px){.book-grid{grid-template-columns:minmax(0,1fr)}.book-pic img{min-height:220px}}
 #bookpage{padding-bottom:40px}
 #bookpage+.find-band{padding-top:40px}
+.video-band{background-color:color-mix(in srgb,var(--navy) 92%,transparent)!important;color:#fbf9f3}
+.video-band .lab{color:var(--gold)!important}
+.vwrap{max-width:1000px;margin:8px auto 0;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.vwrap video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+#intro .btns .vid{border-style:dashed}
 </style>
 </head>
 <body>
@@ -668,7 +673,7 @@ body.modal{overflow:hidden}
     <h2 id="h-intro">Local footprints, <span>global connections.</span></h2>
     <p class="sub" data-vi="Mỗi bước chân ULIS, kết nối thế giới với ngõ ngách Hà Nội.">Every ULIS step connects the world with Hanoi's alleys.</p>
     <p class="lead" data-vi="Kết nối với sinh viên ngoại ngữ bản địa cho những buổi dạo bộ thoải mái qua ngõ nhỏ, chợ dân sinh, ẩm thực đường phố và nhịp sống thường ngày của Hà Nội. Giao lưu văn hóa theo nhóm nhỏ (1 đến 4 khách, khoảng 2,5 đến 3 giờ), một dự án thử nghiệm do sinh viên thực hiện.">Connect with local language students for casual walks through Hanoi's hidden alleys, neighborhood markets, street food and everyday culture. Small-group cultural exchange (1 to 4 guests, about 2.5 to 3 hours), a student-led prototype.</p>
-    <div class="btns"><a class="cta gold" href="#/book/find" data-vi="Tìm người đồng hành">Find a companion</a><a class="cta line" href="#ring" data-vi="Xem các địa điểm">See the places</a></div>
+    <div class="btns"><a class="cta gold" href="#/book/find" data-vi="Tìm người đồng hành">Find a companion</a><a class="cta line" href="#ring" data-vi="Xem các địa điểm">See the places</a><a class="cta line vid" href="#/about/video" data-vi="Xem video giới thiệu">Watch our video</a></div>
   </div>
   <div class="in-art" aria-hidden="true">
     <svg viewBox="0 0 560 560">
@@ -710,6 +715,14 @@ body.modal{overflow:hidden}
 <main id="land">
 
 <div class="pg" data-page="about" style="--bg:url(assets/vietnam-hanoi-streets-of-central-hanoi-2.jpg)" hidden>
+<section class="band video-band" id="video" aria-labelledby="h-video">
+  <div class="center"><span class="lab" data-vi="Video giới thiệu">Our video</span><h2 id="h-video" data-vi="Cultural Companion trong 90 giây">Cultural Companion in 90 seconds</h2></div>
+  <div class="vwrap"><video id="introVid" controls preload="metadata" playsinline poster="assets/video/poster.jpg" width="1280" height="720">
+    <source src="assets/video/cultural-companion.mp4" type="video/mp4">
+    <track kind="subtitles" srclang="en" label="English" src="assets/video/captions-en.vtt">
+    <track kind="subtitles" srclang="vi" label="Tiếng Việt" src="assets/video/captions-vi.vtt">
+  </video></div>
+</section>
 <section class="band about" id="about" aria-labelledby="h-about">
   <svg class="link l" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path d="M920 0 C 920 70, 80 30, 80 110"/></svg>
   <div class="center">
@@ -869,7 +882,7 @@ body.modal{overflow:hidden}
 </div>
 <div class="pg" data-page="register" style="--bg:url(assets/bun-cha-hanoi.jpg)" hidden>
 <section class="band register" id="register" aria-labelledby="h-reg">
-  <div class="center"><span class="lab" data-vi="Đăng ký">Register</span><h2 id="h-reg" data-vi="Đặt một chuyến đi, hoặc đồng hành cùng chúng mình">Book a walk, or walk with us</h2></div>
+  <div class="center"><span class="lab" data-vi="Đăng ký">Register</span><h2 id="h-reg" data-vi="Đồng hành cùng chúng mình">Walk with us as a companion</h2></div>
   <div class="reg-grid solo one">
     <div class="reg-cards">
       <article class="reg-card vol">
@@ -2019,7 +2032,8 @@ function go(pg,opt){
 }
 function route(first){
   const h=location.hash;
-  if(h==='#/companions'||h==='#/book/find'){go('book');const f=document.getElementById('find');scrollTo({top:f.getBoundingClientRect().top+scrollY-70,behavior:'auto'})}
+  if(h==='#/about/video'){go('about');const v=document.getElementById('video');scrollTo({top:v.getBoundingClientRect().top+scrollY-70,behavior:'auto'})}
+  else if(h==='#/companions'||h==='#/book/find'){go('book');const f=document.getElementById('find');scrollTo({top:f.getBoundingClientRect().top+scrollY-70,behavior:'auto'})}
   else if(h.startsWith('#/'))go(h.slice(2));
   else if(h==='#ring')go('home',{ring:true});
   else if(h==='#contact'){if(first)go('home');document.getElementById('contact').scrollIntoView({behavior:'auto'})}
@@ -2070,6 +2084,12 @@ $('#rvPrev').onclick=()=>{showReview(rvI-1);restartRv()};$('#rvNext').onclick=()
 function restartRv(){clearInterval(rvTimer);if(!reduced)rvTimer=setInterval(()=>{if(PAGE==='reviews'&&!document.hidden)showReview(rvI+1)},7000)}
 showReview(0);restartRv();placeholders();
 
+/* the intro video shows subtitles in the page language */
+const introVid=document.getElementById('introVid');
+function subs(){if(!introVid)return;[...introVid.textTracks].forEach(tr=>tr.mode=tr.language===LANG?'showing':'disabled')}
+introVid&&introVid.addEventListener('loadedmetadata',subs);subs();
+addEventListener('hashchange',()=>{if(introVid&&!introVid.paused&&PAGE!=='about')introVid.pause()});
+
 /* ---------- language switch: English / Vietnamese ---------- */
 const bLang=$('#bLang');
 function themeLabel(next){const dark=(next||theme)==='dark';bTheme.textContent=dark?t('Light','Nền sáng'):t('Dark','Nền tối')}
@@ -2078,7 +2098,7 @@ function applyLang(){
   document.querySelectorAll('[data-vi]').forEach(el=>{if(el.dataset.en==null)el.dataset.en=el.innerHTML;el.innerHTML=LANG==='vi'?el.dataset.vi:el.dataset.en});
   bLang.querySelectorAll('b').forEach(b=>b.classList.toggle('on',b.textContent.toLowerCase()===LANG));
   themeLabel(drop?drop.to:theme);
-  renderPeople();fillForm();drawMap(curRoute);showReview(rvI);placeholders();
+  renderPeople();fillForm();drawMap(curRoute);showReview(rvI);placeholders();subs();
   if(state!=='closed'&&infoIdx>=0)fillProject(infoIdx);
   if(openIdx>=0)fillThumbs(openIdx);
   capIdx=-1;readUiRects();
